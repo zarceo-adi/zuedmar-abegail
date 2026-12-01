@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Wedding Invitation</title>
+<meta name="description" content="You are invited to our wedding.">
+<meta name="theme-color" content="#4a0d1c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Cinzel:wght@500;600&family=Great+Vibes&family=Pinyon+Script&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+<!-- Welcome screen: the tap here is what lets the browser start the music -->
+<div id="splash" class="splash" role="button" tabindex="0" aria-label="Tap anywhere to open the invitation">
+  <!-- the envelope video is drawn onto two canvases (left/right half) so the two halves can open like a door -->
+  <video id="envVid" src="assets/envelope_opening_5s.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+  <div class="door door-left"><canvas id="envL"></canvas></div>
+  <div class="door door-right"><canvas id="envR"></canvas></div>
+  <p class="tap-hint">Tap anywhere to open the invitation</p>
+</div>
+
+<canvas id="petals" aria-hidden="true"></canvas>
+
+<button id="musicBtn" class="music-btn" aria-label="Toggle music" title="Music on/off">
+  <span class="bars"><i></i><i></i><i></i><i></i></span>
+</button>
+<span id="musicCaption" class="music-caption">Tap here to play our song</span>
+<audio id="bgm" loop preload="auto"></audio>
+
+<nav class="nav" id="nav">
+  <a href="#home">Home</a><a href="#story">Story</a><a href="#details">Details</a>
+  <a href="#gallery">Gallery</a><a href="#video">Film</a><a href="#rsvp">RSVP</a>
+</nav>
+
+<header id="home" class="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-inner reveal">
+    <img class="monogram" src="assets/monogram2-gold.png" alt="Z &amp; A monogram">
+    <p class="eyebrow">You are invited to the wedding of</p>
+    <h1 class="script big"><span data-fill="groom">Groom</span><i>and</i><span data-fill="bride">Bride</span></h1>
+    <div class="divider"><span></span><b>&#10086;</b><span></span></div>
+    <p class="date-line" data-fill="dateText"></p>
+    <p class="place-line" data-fill="venueShort"></p>
+    <div class="countdown" id="countdown">
+      <div><b id="cd-d">00</b><small>Days</small></div>
+      <div><b id="cd-h">00</b><small>Hours</small></div>
+      <div><b id="cd-m">00</b><small>Minutes</small></div>
+      <div><b id="cd-s">00</b><small>Seconds</small></div>
+    </div>
+  </div>
+  <a href="#story" class="swipe-cue" aria-label="Swipe up to continue"><i class="chev"></i><i class="chev"></i><i class="finger"></i><small>Swipe up</small></a>
+</header>
+
+<section id="story" class="section">
+  <div class="wrap narrow reveal">
+    <p class="eyebrow">Our Story</p>
+    <h2 class="script">How it began</h2>
+    <div class="divider"><span></span><b>&#10086;</b><span></span></div>
+    <p class="lead" data-fill="story"></p>
+  </div>
+</section>
+
+<section id="details" class="section dark">
+  <div class="wrap reveal">
+    <p class="eyebrow">The Celebration</p>
+    <h2 class="script">Wedding Details</h2>
+    <div class="divider"><span></span><b>&#10086;</b><span></span></div>
+    <div class="cards" id="eventCards"></div>
+    <p class="dress">Dress Code &mdash; <span data-fill="dressCode"></span></p>
+  </div>
+</section>
+
+<section id="gallery" class="section">
+  <div class="wrap reveal">
+    <p class="eyebrow">Moments</p>
+    <h2 class="script">Our Gallery</h2>
+    <div class="divider"><span></span><b>&#10086;</b><span></span></div>
+    <div class="grid" id="galleryGrid"></div>
+  </div>
+</section>
+
+<section id="video" class="section dark">
+  <div class="wrap narrow reveal">
+    <p class="eyebrow">Prenup Film</p>
+    <h2 class="script">Our Love Story</h2>
+    <div class="divider"><span></span><b>&#10086;</b><span></span></div>
+    <div class="video-frame" id="videoBox"></div>
+    <p class="hint light">The background music pauses while the film plays.</p>
+  </div>
+</section>
+
+<section id="rsvp" class="section">
+  <div class="wrap narrow reveal">
+    <p class="eyebrow">Kindly Reply</p>
+    <h2 class="script">RSVP</h2>
+    <div class="divider"><span></span><b>&#10086;</b><span></span></div>
+    <p class="lead" data-fill="rsvpNote"></p>
+    <form id="rsvpForm" class="form" novalidate>
+      <input name="name" placeholder="Full name" required autocomplete="name">
+      <select name="attend" required>
+        <option value="">Will you attend?</option>
+        <option>Joyfully accepts</option>
+        <option>Regretfully declines</option>
+      </select>
+      <input name="guests" type="number" min="1" max="10" placeholder="Number of guests">
+      <textarea name="msg" rows="3" placeholder="A message for the couple (optional)"></textarea>
+      <button class="btn" type="submit">Send RSVP</button>
+      <p id="formMsg" class="hint" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<footer class="footer">
+  <h3 class="script"><span data-fill="groom">Groom</span> <i>and</i> <span data-fill="bride">Bride</span></h3>
+  <p data-fill="hashtag"></p>
+  <small>With love and gratitude &mdash; we can't wait to celebrate with you.</small>
+</footer>
+
+<div id="lightbox" class="lightbox" hidden><img alt=""><button aria-label="Close">&times;</button></div>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+(function () {
+  const C = window.WEDDING;
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  /* ---- fill text from config ---- */
+  document.querySelectorAll("[data-fill]").forEach((el) => {
+    const v = C[el.dataset.fill];
+    if (v === undefined) return;
+    // Put the weekday on its own line: "Sunday, February 7, 2027" -> "Sunday" / "February 7, 2027"
+    if (el.dataset.fill === "dateText" && v.includes(",")) {
+      const i = v.indexOf(",");
+      el.innerHTML = `${esc(v.slice(0, i))}<br>${esc(v.slice(i + 1).trim())}`;
+    } else el.textContent = v;
+  });
+  // Wrap each letter of the names so a gold shimmer can travel from letter to letter
+  document.querySelectorAll(".splash h1.script, .hero h1.script").forEach((h) => {
+    h.querySelectorAll("span[data-fill]").forEach((sp) => {
+      let n = 0; // each name restarts at 0, so both names shimmer in step (Z with A, U with B, ...)
+      const t = sp.textContent;
+      sp.setAttribute("aria-label", t);
+      sp.innerHTML = [...t].map((c) => `<span class="ch" aria-hidden="true" data-c="${esc(c)}" style="--i:${n++}">${esc(c)}</span>`).join("");
+    });
+  });
+  document.title = `${C.groom} & ${C.bride} — Wedding Invitation`;
+
+  /* ---- hero slideshow ---- */
+  const heroPics = (C.heroPhotos && C.heroPhotos.length ? C.heroPhotos : C.photos.slice(0, 1));
+  // Same slideshow behind the splash screen and the hero, kept in sync.
+  const slideSets = ["#splashBg", "#heroBg"].map((sel) =>
+    heroPics.map((p, i) => {
+      const d = document.createElement("div");
+      d.className = "hero-slide" + (i === 0 ? " active" : "");
+      d.style.backgroundImage = `url("${p}")`;
+      $(sel).appendChild(d);
+      return d;
+    }));
+  if (heroPics.length > 1) {
+    let cur = 0;
+    setInterval(() => {
+      slideSets.forEach((s) => s[cur].classList.remove("active"));
+      cur = (cur + 1) % heroPics.length;
+      slideSets.forEach((s) => s[cur].classList.add("active"));
+    }, C.heroInterval || 5000);
+  }
+
+  /* ---- event cards ---- */
+  $("#eventCards").innerHTML = C.events.map((e) => `
+    <div class="card">
+      <h3>${esc(e.title)}</h3>
+      <p class="time">${esc(e.time)}</p>
+      <p>${esc(e.place)}</p>
+      <p><em>${esc(e.address)}</em></p>
+      <a class="map" href="${esc(e.map)}" target="_blank" rel="noopener">View Map</a>
+    </div>`).join("");
+
+  /* ---- gallery + lightbox ---- */
+  const grid = $("#galleryGrid"), lb = $("#lightbox"), lbImg = lb.querySelector("img");
+  grid.innerHTML = C.photos.map((p, i) =>
+    `<figure><img src="${esc(p)}" alt="Prenup photo ${i + 1}" loading="lazy"></figure>`).join("");
+  grid.addEventListener("click", (e) => {
+    const img = e.target.closest("img"); if (!img) return;
+    lbImg.src = img.src; lb.hidden = false;
+  });
+  lb.addEventListener("click", () => (lb.hidden = true));
+  document.addEventListener("keydown", (e) => e.key === "Escape" && (lb.hidden = true));
+
+  /* ---- countdown ---- */
+  const target = new Date(C.dateISO).getTime();
+  const pad = (n) => String(n).padStart(2, "0");
+  function tick() {
+    let d = Math.max(0, target - Date.now());
+    const days = Math.floor(d / 864e5); d %= 864e5;
+    const h = Math.floor(d / 36e5); d %= 36e5;
+    const m = Math.floor(d / 6e4), s = Math.floor((d % 6e4) / 1e3);
+    $("#cd-d").textContent = pad(days); $("#cd-h").textContent = pad(h);
+    $("#cd-m").textContent = pad(m); $("#cd-s").textContent = pad(s);
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* ---- music ---- */
+  const bgm = $("#bgm"), mbtn = $("#musicBtn");
+  let musicWanted = false;
+  const cap = $("#musicCaption");
+  const hideMusicUI = () => { mbtn.style.display = "none"; cap.style.display = "none"; };
+  if (C.music) bgm.src = C.music; else hideMusicUI();
+  bgm.volume = 0.6;
+  bgm.addEventListener("error", hideMusicUI);
+  cap.addEventListener("click", () => mbtn.click());
+  // caption shows only while the music is not playing
+  const setPlaying = (on) => { mbtn.classList.toggle("playing", on); cap.classList.toggle("off", on); };
+  function playMusic() { musicWanted = true; return bgm.play().then(() => setPlaying(true)).catch(() => setPlaying(false)); }
+  function pauseMusic() { bgm.pause(); setPlaying(false); }
+  mbtn.addEventListener("click", () => {
+    if (bgm.paused) playMusic(); else { musicWanted = false; pauseMusic(); }
+  });
+
+  /* ---- try to autoplay on load; if the browser blocks it, start on the first interaction ---- */
+  if (C.music) {
+    bgm.play().then(() => { musicWanted = true; setPlaying(true); }).catch(() => {
+      const evs = ["pointerdown", "keydown", "touchstart", "wheel"];
+      const start = () => { evs.forEach((ev) => removeEventListener(ev, start)); if (!musicWanted) playMusic(); };
+      evs.forEach((ev) => addEventListener(ev, start, { passive: true }));
+    });
+  }
+
+  /* ---- shrink the Open Invitation card so it always fits the screen and stays clear of the music caption at the bottom ---- */
+  const splashEl = $("#splash"), card = $(".splash-card");
+  function fitCard() {
+    card.style.setProperty("--fit", 1);
+    const cs = getComputedStyle(splashEl);
+    const room = splashEl.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    card.style.setProperty("--fit", Math.min(1, room / card.offsetHeight).toFixed(3));
+  }
+  fitCard(); addEventListener("resize", fitCard);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitCard);
+
+  /* ---- splash: this user tap is what allows audio to autoplay ---- */
+  $("#openBtn").addEventListener("click", () => {
+    if (C.music) playMusic();
+    $("#splash").classList.add("gone");
+    document.body.classList.remove("locked");
+    setTimeout(() => $("#nav").classList.add("show"), 600);
+  });
+
+  /* ---- video (YouTube or local file); pauses music while playing ---- */
+  const box = $("#videoBox"), V = C.video || {};
+  if (V.youtube) {
+    box.innerHTML = '<div id="ytPlayer"></div>';
+    const s = document.createElement("script");
+    s.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(s);
+    window.onYouTubeIframeAPIReady = () => new YT.Player("ytPlayer", {
+      videoId: V.youtube, width: "100%", height: "100%",
+      playerVars: { rel: 0, modestbranding: 1, playsinline: 1 },
+      events: { onStateChange: (e) => {
+        if (e.data === 1) pauseMusic();
+        else if ((e.data === 2 || e.data === 0) && musicWanted) playMusic();
+      } }
+    });
+  } else if (V.file) {
+    box.innerHTML = `<video controls playsinline preload="metadata" poster="${esc(V.poster || "")}" src="${esc(V.file)}"></video>`;
+    const v = box.querySelector("video");
+    v.addEventListener("play", pauseMusic);
+    v.addEventListener("pause", () => musicWanted && playMusic());
+    v.addEventListener("ended", () => musicWanted && playMusic());
+  } else {
+    box.innerHTML = '<div class="video-ph">Your prenup video appears here.<br>Set <b>video</b> in config.js.</div>';
+  }
+
+  /* ---- RSVP ---- */
+  $("#rsvpForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const f = e.target, msg = $("#formMsg");
+    if (!f.name.value.trim() || !f.attend.value) { msg.textContent = "Please add your name and reply."; return; }
+    if (C.rsvp.formUrl) { window.open(C.rsvp.formUrl, "_blank", "noopener"); return; }
+    const body = `Name: ${f.name.value}\nReply: ${f.attend.value}\nGuests: ${f.guests.value || 1}\nMessage: ${f.msg.value}`;
+    location.href = `mailto:${C.rsvp.email}?subject=${encodeURIComponent("RSVP — " + f.name.value)}&body=${encodeURIComponent(body)}`;
+    msg.textContent = "Thank you! Your email app should open — just press send.";
+  });
+
+  /* ---- scroll reveal ---- */
+  const io = new IntersectionObserver((en) => en.forEach((x) => {
+    if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); }
+  }), { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+  /* ---- falling petals (start immediately, so they also fall on the Open Invitation screen) ---- */
+  startPetals();
+  function startPetals() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const cv = $("#petals"), cx = cv.getContext("2d");
+    const resize = () => { cv.width = innerWidth; cv.height = innerHeight; };
+    resize(); addEventListener("resize", resize);
+    const n = innerWidth < 640 ? 14 : 28;
+    const mk = (top) => ({
+      x: Math.random() * cv.width, y: top ? -20 : Math.random() * cv.height,
+      r: 5 + Math.random() * 7, vy: 0.5 + Math.random() * 1, vx: 0.3 - Math.random() * 0.6,
+      a: Math.random() * 6.28, va: 0.01 + Math.random() * 0.03,
+      c: ["#8c1d38", "#a8324d", "#d9a5ae", "#c9a45c"][(Math.random() * 4) | 0]
+    });
+    const ps = Array.from({ length: n }, () => mk(false));
+    (function loop() {
+      cx.clearRect(0, 0, cv.width, cv.height);
+      ps.forEach((p, i) => {
+        p.y += p.vy; p.x += p.vx + Math.sin(p.a) * 0.6; p.a += p.va;
+        if (p.y > cv.height + 20) ps[i] = mk(true);
+        cx.save(); cx.translate(p.x, p.y); cx.rotate(p.a); cx.globalAlpha = 0.7;
+        cx.fillStyle = p.c; cx.beginPath();
+        cx.ellipse(0, 0, p.r, p.r * 0.55, 0, 0, 6.28); cx.fill(); cx.restore();
+      });
+      requestAnimationFrame(loop);
+    })();
+  }
+})();

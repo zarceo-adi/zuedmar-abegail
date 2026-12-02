@@ -10,9 +10,35 @@ window.WEDDING = {
   dateText: "Sunday, February 7, 2027",
   venueShort: "Joselito's Resorts and Events Place",
 
-  story:
-    "Write your love story here in two or three sentences. Tell guests how you met, " +
-    "how it grew, and why you chose forever. Replace this text in config.js.",
+  story: "From schoolmates to forever — here is our journey.",
+
+  // ---- OUR STORY timeline (photos alternate left / right; edit dates and captions freely) ----
+  storyTimeline: [
+    { img: "assets/story1.png", date: "08.07.2017", text: "Started from schoolmates, reconnecting with college bandmates." },
+    { img: "assets/story2.png", date: "07.07.2018", text: "Friendship Days, panahong bumibisita at nakikikain pa sya." },
+    { img: "assets/story3.png", date: "07.02.2020", text: "Courting Days, where our love story began. #PandemicEra ✨" },
+    { img: "assets/story4.png", date: "02.07.2021", text: "Became a couple 💕" },
+    { img: "assets/story5.png", date: "05.31.2021", text: "First adventure at Calatagan, Batangas 👫" },
+    { img: "assets/story6.png", date: "03.20.2023", text: "Starting building dreams together. 🏠" },
+    { img: "assets/story7.png", date: "01.19.2025", text: "More travel ✈️" },
+    { img: "assets/story8.png", date: "08.16.2025", text: "3/4, kasal nalang ang kulang 🚗" },
+    { img: "assets/story9.png", date: "02.07.2026", text: "The proposal at Via Appia Tagaytay 💍" },
+    { img: "assets/story10.png", date: "09.22.2026", text: "Prenup shoot at Crosswinds Tagaytay 📸" }
+  ],
+
+  // ---- VENUE section ----
+  venue: {
+    address: "Amadeo, Cavite",
+    mapLink: "https://maps.app.goo.gl/reSvmXzhjSmf88eh6",   // the QR code and the button open this link
+    // interactive map. For an exact pin: Google Maps > Share > Embed a map > copy the src="..." link and paste it here
+    mapEmbed: "https://www.google.com/maps?q=Joselito%27s+Resorts+and+Events+Place+Amadeo+Cavite&output=embed",
+    aerial: "assets/venue_aerial.jpg",
+    photos: [
+      { img: "assets/venue_garden.jpg",   title: "Garden Area",   caption: "Garden Area" },
+      { img: "assets/venue_pavilion.jpg", title: "Pavilion Hall", caption: "Reception" }
+    ],
+    reminder: "If you are planning to commute, you may book a ride through InDrive, as it is available in the area."
+  },
 
   // Ceremony / reception cards. Add or remove as you like.
   events: [
@@ -28,61 +54,66 @@ window.WEDDING = {
 
 
   // ---- Bible verse under the countdown ----
-  verseText: "What therefore God hath joined together, let not man put asunder.",
+  verseText: "So they are no longer two, but one flesh. Therefore what God has joined together, let no one separate.",
   verseRef: "Matthew 19:6",
 
   // ---- Pictures shown between the sections (in order, top to bottom; they repeat if you run out) ----
   dividerPhotos: [
     "assets/photo26.jpg", "assets/photo13.jpg", "assets/photo28.jpg", "assets/photo15.jpg", "assets/photo22.jpg",
-    "assets/photo30.jpg", "assets/photo11.jpg", "assets/photo25.jpg", "assets/photo8.jpg", "assets/photo1.jpg"
+    "assets/photo30.jpg", "assets/photo11.jpg", "assets/photo25.jpg", "assets/photo8.jpg", "assets/photo1.jpg", "assets/photo16.jpg"
   ],
 
-  // ---- THE ENTOURAGE (SAMPLE NAMES: replace with your real list; add or remove groups/names freely) ----
+  // ---- THE ENTOURAGE (from assets/The Entourage.txt; add/remove groups or names freely) ----
   entourage: [
-    { title: "Parents of the Groom", names: ["Mr. Name Surname", "Mrs. Name Surname"] },
-    { title: "Parents of the Bride", names: ["Mr. Name Surname", "Mrs. Name Surname"] },
-    { title: "Principal Sponsors", names: ["Name Surname", "Name Surname", "Name Surname", "Name Surname"] },
-    { title: "Best Man", names: ["Name Surname"] },
-    { title: "Maid of Honor", names: ["Name Surname"] },
-    { title: "Groomsmen", names: ["Name Surname", "Name Surname", "Name Surname"] },
-    { title: "Bridesmaids", names: ["Name Surname", "Name Surname", "Name Surname"] },
-    { title: "Little Ones", names: ["Ring Bearer: Name Surname", "Flower Girl: Name Surname"] }
+    {"title": "Officiating Minister", "names": ["Pastor Raul Aragon"]},
+    {"title": "Parents", "note": "With the blessings of our beloved parents", "side": [["Mr. Zuedy Arceo", "Mrs. Marites Arceo"], ["Mr. Danilo Madredio", "Mrs. Erlinda Madredio"]]},
+    {"title": "Principal Sponsors", "cols": 2, "side": [["Ptr. Rodolfo Garcia", "Engr. Rommel Mampusti", "Mr. Bien Del Rosario", "Mr. Raymonte Bienes", "Mr. David Jacobson", "Mr. Anthony Buenavista", "Mr. Jerwell Encina", "Engr. Johnny Gealon", "Mr. Randy Amparo", "Mr. Rookie Delatorre", "Mr. Rowel Elca"], ["Ptra. Amelita Garcia", "Mrs. Theresa Mampusti", "Mrs. Nitz Del Rosario", "Mrs. Arlene Ramos", "Mrs. Ginger Jacobson", "Mrs. Gerard Buenavista", "Mrs. Emily Encina", "Mrs. Anna Genovania", "Ms. Shyreene Legisma", "Mrs. Daisy Napao", "Mrs. April Mendoza"]]},
+    {"title": "Best Man", "names": ["Zuedy Arceo, Jr."]},
+    {"title": "Maid of Honor", "names": ["Althea Madredio"]},
+    {"title": "Secondary Sponsors", "subs": [{"label": "Candle", "names": ["Mark Zyrus Arceo", "Liezel Cederia"]}, {"label": "Cord", "names": ["Jomarie Sadicon", "Samantha Narcisa"]}, {"label": "Veil", "names": ["Jedidio Mirabuna", "Caroline Arceo"]}]},
+    {"title": "Groomsmen", "names": ["Mark Zyrus Arceo", "Jomarie Sadicon", "Jedidio Mirabuna", "Dave Vidallon", "Jemuel Manlutac", "Ronald Genovania", "Clark Denver Obdar", "Ralph Christian Punzalan"]},
+    {"title": "Bridesmaids", "names": ["Anaissa Mae Madredio", "Samantha Narcisa", "Caroline Arceo", "Leona Mae Cervantes", "Sherina Irish Medina", "Angelica Joy Gerilla", "Shaina Eloisa Guevarra", "Liezel Cederia"]},
+    {"title": "Little Ones", "subs": [{"label": "Bible Bearer", "names": ["Jaiden Maxwell Belizario"]}, {"label": "Ring Bearer", "names": ["Khali Sabiel Cabreros"]}, {"label": "Coin Bearer", "names": ["Cain Isaiah Sulit"]}, {"label": "Flower Boys", "names": ["Adrian Jeff Olores", "Jeremiah Belizario"]}, {"label": "Flower Girl", "names": ["Rae Maddison Genovania"]}]}
   ],
 
-  // ---- WEDDING TIMELINE (SAMPLE TIMES: replace with your real program) ----
+  // ---- WEDDING TIMELINE (icons are cut from assets/timeline.png: assets/tl_icon1..6.png) ----
   timeline: [
-    { time: "2:30 PM", title: "Guest Arrival", note: "Kindly be seated before the ceremony begins." },
-    { time: "3:30 PM", title: "Ceremony", note: "The exchange of vows." },
-    { time: "4:30 PM", title: "Photos & Cocktails", note: "" },
-    { time: "5:30 PM", title: "Reception & Dinner", note: "" },
-    { time: "7:00 PM", title: "Program & Celebration", note: "" }
+    { time: "3:30 PM", title: "Arrival", icon: "assets/tl_icon1.png" },
+    { time: "4:00 PM", title: "Ceremony", icon: "assets/tl_icon2.png" },
+    { time: "5:30 PM", title: "Photo & Cocktail", icon: "assets/tl_icon3.png" },
+    { time: "6:00 PM", title: "Reception", icon: "assets/tl_icon4.png" },
+    { time: "7:30 PM", title: "Dinner", icon: "assets/tl_icon5.png" },
+    { time: "9:00 PM", title: "Wedding Ends", icon: "assets/tl_icon6.png" }
   ],
 
-  // ---- ATTIRE GUIDE ----
-  attireNote: "Ladies: long dresses or formal gowns. Gentlemen: barong or suit. We'd love to see you in our colors.",
-  swatches: [
-    { name: "Burgundy", color: "#6d1226" },
-    { name: "Wine", color: "#8c1d38" },
-    { name: "Blush", color: "#d9a5ae" },
-    { name: "Gold", color: "#c9a45c" },
-    { name: "Cream", color: "#fbf5ee" }
+  // ---- ATTIRE GUIDE (pictures + color palettes are in assets/attire_*.png) ----
+  attire: [
+    { title: "Entourage",
+      lines: ["Groomsmen: Burgundy Suits", "Bridesmaid: Long Burgundy Gown"],
+      image: "assets/attire_entourage.png", colors: "assets/attire_entourage_colors.png" },
+    { title: "Principal Sponsors",
+      lines: ["Ladies: Long champagne/beige/cream gown", "Gents: Barong Tagalog with Black Pants"],
+      image: "assets/attire_principal.png", colors: "assets/attire_principal_colors.png" },
+    { title: "Guest",
+      lines: ["Ladies: Dress or Cocktail Dress", "Gents: Long-Sleeve Buttoned Polo & Formal Slacks"],
+      image: "assets/attire_guest.png", colors: "assets/attire_guest_colors.png" }
   ],
 
-  // ---- GIFT GUIDE (SAMPLE: put your real details) ----
-  giftNote: "Your presence at our wedding is the greatest gift of all. Should you wish to give something more, a monetary gift would be warmly appreciated as we begin our life together.",
+  // ---- GIFT GUIDE (QR codes are cut from assets/BPI.png and assets/GCASH.png) ----
+  giftNote: "With all that we have, we are truly blessed.\nYour love, laughter, and presence on our wedding day are the greatest gifts of all. However, if you wish to give a gift, a monetary contribution toward our new life together would be greatly appreciated.\nThank you for your love and generosity! \uD83E\uDD0D",
   gifts: [
-    { label: "GCash", detail: "Add your name / number here" },
-    { label: "Bank Transfer", detail: "Add your bank and account details here" }
+    { label: "BPI",   qr: "assets/gift_bpi_qr.png" },
+    { label: "GCASH", qr: "assets/gift_gcash_qr.png" }
   ],
 
-  // ---- FAQS (SAMPLE: edit the questions and answers) ----
+  // ---- FAQS (use \n inside an answer for a line break) ----
   faqs: [
-    { q: "What time should I arrive?", a: "Please arrive by 2:30 PM so you can be seated before the ceremony starts at 3:30 PM." },
-    { q: "What is the dress code?", a: "Formal attire in burgundy, blush & gold tones. See the Attire Guide above." },
-    { q: "Can I bring a plus one or my children?", a: "Kindly check your invitation. Seats are reserved for the guests named on it." },
-    { q: "Is there parking at the venue?", a: "Yes, parking is available at the venue. Carpooling is encouraged." },
-    { q: "Can I take photos during the ceremony?", a: "We'd love for you to be present with us. Our photographers will capture the moment, and we will share the photos afterward." },
-    { q: "How do I RSVP?", a: "Use the RSVP form above before the deadline." }
+    { q: "Can I bring a plus one?", a: "We have thoughtfully planned an intimate celebration, and each seat has been carefully reserved. We kindly ask that only the guests whose names appear on the invitation join us. We are sincerely grateful for your understanding and for honoring this request." },
+    { q: "Is parking available?", a: "Yes! Complimentary parking is available at the venue." },
+    { q: "How do I RSVP?", a: "Kindly confirm your attendance by the date indicated on your invitation or through our wedding website." },
+    { q: "Is RSVP required?", a: "Yes please. We need to provide our venue our final guest count by a certain date, so kindly don't skip your RSVP. It will help us plan smoothly." },
+    { q: "What time should we arrive?", a: "The ceremony will strictly start at 4:00 PM.\nWe kindly ask that you arrive at the church and be seated on or before 3:30 PM." },
+    { q: "What is the dress code?", a: "Formal attire in burgundy, blush & gold tones. Please see the Attire Guide above." }
   ],
 
   // Hero (first screen) slideshow. Photos crossfade every heroInterval milliseconds.
@@ -95,6 +126,16 @@ window.WEDDING = {
     "assets/photo20.jpg"
   ],
   heroInterval: 5000,
+
+  // ---- GALLERY collage (layout from assets/gallery_ref.png). Each row: h = row height, w = width of each photo.
+  //      Photos touch each other (no gaps). Change the photo file names to swap pictures. ----
+  gallery: [
+    { h: 190, items: [{ img: "assets/photo2.jpg", w: 176 }, { img: "assets/photo28.jpg", w: 307 }] },
+    { h: 181, items: [{ img: "assets/photo24.jpg", w: 300 }, { img: "assets/photo22.jpg", w: 183 }] },
+    { h: 166, items: [{ img: "assets/photo8.jpg", w: 120 }, { img: "assets/photo27.jpg", w: 244 }, { img: "assets/photo11.jpg", w: 119 }] },
+    { h: 181, items: [{ img: "assets/photo14.jpg", w: 172 }, { img: "assets/photo16.jpg", w: 311 }] },
+    { h: 168, items: [{ img: "assets/photo10.jpg", w: 294 }, { img: "assets/photo26.jpg", w: 189 }] }
+  ],
 
   // Photos for the gallery (jpg/png/webp in the assets folder). First one is also the hero background.
   photos: [
@@ -115,7 +156,7 @@ window.WEDDING = {
   // Prenup video. Use ONE of these:
   //   youtube: "VIDEO_ID"   (the part after v= in the YouTube link; set Unlisted if private)
   //   file:    "assets/prenup.mp4"
-  video: { youtube: "", file: "", poster: "assets/photo2.jpg" },
+  video: { youtube: "xciIaUCuJK4", file: "", poster: "assets/photo2.jpg" },
 
   // Envelope opening video (assets/envelope_opening_5s.mp4). Set envelopeSound:false to mute its own audio.
   envelopeSound: false,
@@ -131,5 +172,10 @@ window.WEDDING = {
   rsvp: { email: "you@example.com", formUrl: "", deadline: "May 12, 2027" },
   rsvpNote: "Kindly let us know by May 12, 2027 if you will be able to join us.",
 
-  hashtag: "#ZuedmarAndAbegail"
+  // ---- FOOTER ----
+  footerNote: "With love and gratitude, we can't wait to celebrate our special day with you.",
+  snapTitle: "Snap & Share",
+  snapLine1: "Help us capture the love! \u2661",
+  snapLine2: "Tag your photos & stories using:",
+  hashtag: "#ABeautifulBeginningWithZUED"
 };

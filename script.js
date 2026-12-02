@@ -44,34 +44,58 @@
     }, C.heroInterval || 5000);
   }
 
-  /* ---- event cards ---- */
-  $("#eventCards").innerHTML = C.events.map((e) => `
-    <div class="card">
-      <h3>${esc(e.title)}</h3>
-      <p class="time">${esc(e.time)}</p>
-      <p>${esc(e.place)}</p>
-      <p><em>${esc(e.address)}</em></p>
-      <a class="map" href="${esc(e.map)}" target="_blank" rel="noopener">View Map</a>
-    </div>`).join("");
+  /* ---- venue ---- */
+  const VN = C.venue || {};
+  $("#venueAddr").textContent = VN.address || "";
+  $("#venueAerial").src = VN.aerial || "";
+  $("#venuePhotos").innerHTML = (VN.photos || []).map((p) => `
+    <figure><img src="${esc(p.img)}" alt="${esc(p.title || p.caption || "")}" loading="lazy"><figcaption>${esc(p.caption || "")}</figcaption></figure>`).join("");
+  $("#venueMap").src = VN.mapEmbed || "";
+  $("#venueRemind").textContent = VN.reminder || "";
 
   /* ---- entourage, timeline, attire swatches, gifts, FAQs, photos between sections ---- */
   $("#entourageGrid").innerHTML = (C.entourage || []).map((g) => `
-    <div class="ent-group"><h3>${esc(g.title)}</h3>${g.names.map((n) => `<p>${esc(n)}</p>`).join("")}</div>`).join("");
-  $("#timelineList").innerHTML = (C.timeline || []).map((t) => `
-    <li><span class="t-time">${esc(t.time)}</span><div><h3>${esc(t.title)}</h3>${t.note ? `<p>${esc(t.note)}</p>` : ""}</div></li>`).join("");
-  $("#swatches").innerHTML = (C.swatches || []).map((c) => `
-    <div class="swatch"><i style="background:${esc(c.color)}"></i><small>${esc(c.name)}</small></div>`).join("");
-  $("#giftCards").innerHTML = (C.gifts || []).map((g) => `
-    <div class="card"><h3>${esc(g.label)}</h3><p>${esc(g.detail)}</p></div>`).join("");
+    <div class="ent-group${g.cols === 2 ? " two-col" : ""}${g.subs ? " has-subs" : ""}"><h3>${esc(g.title)}</h3>${g.note ? `<em>${esc(g.note)}</em>` : ""}${
+      g.side ? `<div class="ent-side">${g.side.map((col) => `<div>${col.map((n) => `<p>${esc(n)}</p>`).join("")}</div>`).join("")}</div>` :
+      g.subs ? g.subs.map((s) => `<h4>${esc(s.label)}</h4><div class="ent-names">${s.names.map((n) => `<p>${esc(n)}</p>`).join("")}</div>`).join("")
+             : `<div class="ent-names">${g.names.map((n) => `<p>${esc(n)}</p>`).join("")}</div>`}</div>`).join("");
+  $("#timelineList").innerHTML = (C.timeline || []).map((t, i) => `
+    <div class="tl2-row ${i % 2 ? "right" : "left"}">
+      <div class="tl2-item reveal"><img class="tl2-icon" src="${esc(t.icon)}" alt="" loading="lazy"><b class="tl2-time">${esc(t.time)}</b><span class="tl2-sub">${esc(t.title)}</span></div>
+      <i class="tl2-dot"></i>
+    </div>`).join("");
+  $("#attireList").innerHTML = (C.attire || []).map((g, i) => `
+    <div class="attire-row ${i % 2 ? "flip" : ""}">
+      <img class="attire-fig" src="${esc(g.image)}" alt="${esc(g.title)} attire" loading="lazy">
+      <div class="attire-txt">
+        <h3>${esc(g.title)}</h3>
+        ${g.lines.map((l) => `<p>${esc(l)}</p>`).join("")}
+        <img class="attire-colors" src="${esc(g.colors)}" alt="${esc(g.title)} color palette" loading="lazy">
+      </div>
+    </div>`).join("");
+  $("#giftText").innerHTML = esc(C.giftNote || "").split("\n").join("<br>");
+  $("#giftQrs").innerHTML = (C.gifts || []).map((g) => `
+    <figure><img src="${esc(g.qr)}" alt="${esc(g.label)} QR code" loading="lazy"><figcaption>${esc(g.label)}</figcaption></figure>`).join("");
   $("#faqList").innerHTML = (C.faqs || []).map((f) => `
-    <details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("");
+    <details><summary>${esc(f.q)}</summary><p>${esc(f.a).split("\n").join("<br>")}</p></details>`).join("");
   const breaks = document.querySelectorAll(".photo-break"), dp = C.dividerPhotos || [];
   breaks.forEach((el, i) => { if (dp.length) el.style.backgroundImage = `url("${dp[i % dp.length]}")`; else el.style.display = "none"; });
 
+  /* ---- our story timeline (zigzag polaroids) ---- */
+  $("#storyTl").innerHTML = (C.storyTimeline || []).map((s, i) => `
+    <div class="st-row ${i % 2 ? "right" : "left"} reveal">
+      <div class="st-photo"><img src="${esc(s.img)}" alt="${esc(s.text)}" loading="lazy"><span class="st-date">${esc(s.date)}</span></div>
+      <i class="st-dot"></i>
+      <p class="st-text">${esc(s.text)}</p>
+    </div>`).join("");
+
   /* ---- gallery + lightbox ---- */
   const grid = $("#galleryGrid"), lb = $("#lightbox"), lbImg = lb.querySelector("img");
-  grid.innerHTML = C.photos.map((p, i) =>
-    `<figure><img src="${esc(p)}" alt="Prenup photo ${i + 1}" loading="lazy"></figure>`).join("");
+  grid.innerHTML = (C.gallery || []).map((r) => {
+    const total = r.items.reduce((s, it) => s + it.w, 0);
+    return `<div class="col-row" style="aspect-ratio:${total} / ${r.h}">${r.items.map((it) =>
+      `<figure style="flex:${it.w} 1 0"><img src="${esc(it.img)}" alt="Prenup photo" loading="lazy"${it.pos ? ` style="object-position:${esc(it.pos)}"` : ""}></figure>`).join("")}</div>`;
+  }).join("");
   grid.addEventListener("click", (e) => {
     const img = e.target.closest("img"); if (!img) return;
     lbImg.src = img.src; lb.hidden = false;

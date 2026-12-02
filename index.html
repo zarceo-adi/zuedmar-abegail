@@ -69,7 +69,7 @@
     <p class="eyebrow">Moments</p>
     <h2 class="script">Our Gallery</h2>
     <div class="divider"><span></span><b>&#10086;</b><span></span></div>
-    <div class="grid" id="galleryGrid"></div>
+    <div class="collage" id="galleryGrid"></div>
   </div>
 </section>
 <div class="photo-break from-dark to-cream" aria-hidden="true"></div>
@@ -81,12 +81,13 @@
     <h2 class="script">How it began</h2>
     <div class="divider"><span></span><b>&#10086;</b><span></span></div>
     <p class="lead" data-fill="story"></p>
+    <div class="story-tl" id="storyTl"></div>
   </div>
 </section>
-<div class="photo-break from-cream to-dark" aria-hidden="true"></div>
+<div class="photo-break from-cream to-cream" aria-hidden="true"></div>
 
 <!-- 5. THE ENTOURAGE -->
-<section id="entourage" class="section dark">
+<section id="entourage" class="section">
   <div class="wrap reveal">
     <p class="eyebrow">With Love &amp; Gratitude</p>
     <h2 class="script">The Entourage</h2>
@@ -94,15 +95,14 @@
     <div class="ent-grid" id="entourageGrid"></div>
   </div>
 </section>
-<div class="photo-break from-dark to-cream" aria-hidden="true"></div>
+<div class="photo-break from-cream to-cream" aria-hidden="true"></div>
 
 <!-- 6. WEDDING TIMELINE -->
 <section id="timeline" class="section">
   <div class="wrap narrow reveal">
-    <p class="eyebrow">The Day</p>
-    <h2 class="script">Wedding Timeline</h2>
+    <h2 class="tl-title">Wedding Timeline</h2>
     <div class="divider"><span></span><b>&#10086;</b><span></span></div>
-    <ol class="timeline" id="timelineList"></ol>
+    <div class="tl2" id="timelineList"></div>
   </div>
 </section>
 <div class="photo-break from-cream to-dark" aria-hidden="true"></div>
@@ -113,7 +113,15 @@
     <p class="eyebrow">The Celebration</p>
     <h2 class="script">Venue</h2>
     <div class="divider"><span></span><b>&#10086;</b><span></span></div>
-    <div class="cards" id="eventCards"></div>
+    <h3 class="venue-name" data-fill="venueShort"></h3>
+    <p class="venue-addr" id="venueAddr"></p>
+    <figure class="venue-aerial"><img id="venueAerial" alt="Aerial view of the venue" loading="lazy"></figure>
+    <div class="venue-photos" id="venuePhotos"></div>
+    <div class="venue-map"><iframe id="venueMap" title="Map of the venue" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    <div class="venue-remind">
+      <b>Reminder</b>
+      <p id="venueRemind"></p>
+    </div>
   </div>
 </section>
 <div class="photo-break from-dark to-cream" aria-hidden="true"></div>
@@ -121,33 +129,30 @@
 <!-- 8. ATTIRE GUIDE -->
 <section id="attire" class="section">
   <div class="wrap narrow reveal">
-    <p class="eyebrow">What to Wear</p>
-    <h2 class="script">Attire Guide</h2>
+    <h2 class="tl-title">Attire Guide</h2>
     <div class="divider"><span></span><b>&#10086;</b><span></span></div>
-    <p class="lead" data-fill="dressCode"></p>
-    <div class="swatches" id="swatches"></div>
-    <p class="attire-note" data-fill="attireNote"></p>
+    <div class="attire-list" id="attireList"></div>
+  </div>
+</section>
+<div class="photo-break from-cream to-cream" aria-hidden="true"></div>
+
+<!-- 9. GIFT GUIDE -->
+<section id="gifts" class="section">
+  <div class="wrap narrow reveal">
+    <h2 class="tl-title">Gift Guide</h2>
+    <div class="divider"><span></span><b>&#10086;</b><span></span></div>
+    <svg class="gift-icon" viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="30" width="36" height="24"/><rect x="10" y="22" width="44" height="8"/><path d="M32 22v32M32 22C27 9 14 11 20 22M32 22c5-13 18-11 12 0"/></svg>
+    <p class="gift-text" id="giftText"></p>
+    <div class="gift-qrs" id="giftQrs"></div>
   </div>
 </section>
 <div class="photo-break from-cream to-dark" aria-hidden="true"></div>
-
-<!-- 9. GIFT GUIDE -->
-<section id="gifts" class="section dark">
-  <div class="wrap narrow reveal">
-    <p class="eyebrow">With Gratitude</p>
-    <h2 class="script">Gift Guide</h2>
-    <div class="divider"><span></span><b>&#10086;</b><span></span></div>
-    <p class="lead" data-fill="giftNote"></p>
-    <div class="cards gift-cards" id="giftCards"></div>
-  </div>
-</section>
-<div class="photo-break from-dark to-dark" aria-hidden="true"></div>
 
 <!-- 10. PRENUP VIDEO -->
 <section id="video" class="section dark">
   <div class="wrap narrow reveal">
     <p class="eyebrow">Prenup Film</p>
-    <h2 class="script">Our Love Story</h2>
+    <h2 class="script">Our Pre-Wedding Film</h2>
     <div class="divider"><span></span><b>&#10086;</b><span></span></div>
     <div class="video-frame" id="videoBox"></div>
     <p class="hint light">The background music pauses while the film plays.</p>
@@ -187,12 +192,16 @@
     <div class="faq" id="faqList"></div>
   </div>
 </section>
+<div class="photo-break from-cream to-cream" aria-hidden="true"></div>
 
 <!-- 13. FOOTER -->
 <footer class="footer">
   <h3 class="script"><span data-fill="groom">Groom</span> <i>and</i> <span data-fill="bride">Bride</span></h3>
-  <p data-fill="hashtag"></p>
-  <small>With love and gratitude &mdash; we can't wait to celebrate with you.</small>
+  <p class="foot-note" data-fill="footerNote"></p>
+  <div class="snap"><svg class="soc fb" viewBox="0 0 48 48" aria-label="Facebook" role="img"><circle cx="24" cy="24" r="22"/><path d="M26.4 38V26.2h4l.6-4.6h-4.6v-2.9c0-1.3.4-2.2 2.3-2.2H31v-4.1c-.4-.1-1.8-.2-3.4-.2-3.4 0-5.7 2.1-5.7 5.9v3.5h-3.9v4.6h3.9V38z"/></svg><h4 data-fill="snapTitle"></h4><svg class="soc ig" viewBox="0 0 48 48" aria-label="Instagram" role="img"><defs><radialGradient id="igGrad" cx="30%" cy="107%" r="140%"><stop offset="0" stop-color="#fdf497"/><stop offset=".08" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset="1" stop-color="#285AEB"/></radialGradient></defs><rect width="48" height="48" rx="12" fill="url(#igGrad)"/><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3"/><circle cx="24" cy="24" r="6.4" fill="none" stroke="#fff" stroke-width="3"/><circle cx="31.6" cy="16.4" r="1.9" fill="#fff"/></svg></div>
+  <p class="snap-text" data-fill="snapLine1"></p>
+  <p class="snap-text" data-fill="snapLine2"></p>
+  <p class="snap-tag" data-fill="hashtag"></p>
 </footer>
 
 <div id="lightbox" class="lightbox" hidden><img alt=""><button aria-label="Close">&times;</button></div>

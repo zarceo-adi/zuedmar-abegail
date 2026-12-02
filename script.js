@@ -66,11 +66,11 @@
     </div>`).join("");
   $("#attireList").innerHTML = (C.attire || []).map((g, i) => `
     <div class="attire-row ${i % 2 ? "flip" : ""}">
-      <img class="attire-fig" src="${esc(g.image)}" alt="${esc(g.title)} attire" loading="lazy">
+      <img class="attire-fig" src="${esc(g.image)}"${g.figWidth ? ` style="width:${esc(g.figWidth)};justify-self:center"` : ""} alt="${esc(g.title)} attire" loading="lazy">
       <div class="attire-txt">
         <h3>${esc(g.title)}</h3>
         ${g.lines.map((l) => `<p>${esc(l)}</p>`).join("")}
-        <img class="attire-colors" src="${esc(g.colors)}" alt="${esc(g.title)} color palette" loading="lazy">
+        <div class="pal">${(g.palette || []).map((p) => `<div class="pal-item"><i style="background:${esc(p.color)}"></i><span>${esc(p.name)}</span></div>`).join("")}</div>
       </div>
     </div>`).join("");
   $("#giftText").innerHTML = esc(C.giftNote || "").split("\n").join("<br>");

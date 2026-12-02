@@ -28,7 +28,7 @@ window.WEDDING = {
 
   // ---- VENUE section ----
   venue: {
-    address: "Amadeo, Cavite",
+    address: "Sitio Matagbak, Brgy. Talon, Amadeo, Cavite",
     mapLink: "https://maps.app.goo.gl/reSvmXzhjSmf88eh6",   // the QR code and the button open this link
     // interactive map. For an exact pin: Google Maps > Share > Embed a map > copy the src="..." link and paste it here
     mapEmbed: "https://www.google.com/maps?q=Joselito%27s+Resorts+and+Events+Place+Amadeo+Cavite&output=embed",
@@ -46,7 +46,7 @@ window.WEDDING = {
       title: "Ceremony & Reception",
       time: "3:30 PM",
       place: "Joselito's Resorts and Events Place",
-      address: "Amadeo, Cavite",
+      address: "Sitio Matagbak, Brgy. Talon, Amadeo, Cavite",
       map: "https://www.google.com/maps/search/?api=1&query=Joselito%27s+Resorts+and+Events+Place"
     }
   ],
@@ -86,17 +86,34 @@ window.WEDDING = {
     { time: "9:00 PM", title: "Wedding Ends", icon: "assets/tl_icon6.png" }
   ],
 
-  // ---- ATTIRE GUIDE (pictures + color palettes are in assets/attire_*.png) ----
+  // ---- ATTIRE GUIDE (pictures are assets/attire_*.png; palette = color circles with names, edit the hex colors/names here) ----
+  attireIntro: "To create our dreamy celebration, we kindly ask everyone to follow the color palette assigned to each group.",
+  attireNote1: "The exact shades do not need to match perfectly. We simply ask that you stay within your assigned color family so that everything comes together beautifully.",
+  attireNote2: "Please do not wear white, as this color is reserved for the bride.",
   attire: [
-    { title: "Entourage",
-      lines: ["Groomsmen: Burgundy Suits", "Bridesmaid: Long Burgundy Gown"],
-      image: "assets/attire_entourage.png", colors: "assets/attire_entourage_colors.png" },
+    { title: "Parents",
+      lines: ["Mother: Long Old Rose Gown", "Father: Old Rose Barong Tagalog with Black Pants"],
+      image: "assets/attire_parents.png",
+      figWidth: "70%",
+      palette: [{ name: "Old Rose", color: "#c27c88" }, { name: "Black", color: "#1f1f22" }] },
     { title: "Principal Sponsors",
       lines: ["Ladies: Long champagne/beige/cream gown", "Gents: Barong Tagalog with Black Pants"],
-      image: "assets/attire_principal.png", colors: "assets/attire_principal_colors.png" },
+      image: "assets/attire_principal.png",
+      palette: [{ name: "Beige", color: "#dcbb96" }, { name: "Champagne", color: "#f8dcb9" }, { name: "Cream", color: "#fbf0d6" }] },
+    { title: "Entourage",
+      lines: ["Groomsmen: Burgundy Suits", "Bridesmaid: Long Burgundy Gown"],
+      image: "assets/attire_entourage.png",
+      palette: [{ name: "Burgundy", color: "#800424" }, { name: "Maroon", color: "#590216" }, { name: "Deep Red", color: "#8a010b" }] },
     { title: "Guest",
       lines: ["Ladies: Dress or Cocktail Dress", "Gents: Long-Sleeve Buttoned Polo & Formal Slacks"],
-      image: "assets/attire_guest.png", colors: "assets/attire_guest_colors.png" }
+      image: "assets/attire_guest.png",
+      palette: [{ name: "Dusty Pink", color: "#e5abb4" }, { name: "Old Rose", color: "#c27c88" }, { name: "Cream", color: "#fdeed3" }, { name: "Olive Green", color: "#777f46" }, { name: "Pastel Green", color: "#b4c79e" }] },
+    { title: "Little Ones",
+      lines: ["Girls: Burgundy Tulle Dress", "Boys: White Long-Sleeve Shirt with Burgundy Bow Tie, Suspenders & Trousers"],
+      image: "assets/attire_little.png",
+      figWidth: "64%",   // picture size inside its column (100% = full width); lower = smaller
+      palette: [{ name: "Burgundy", color: "#740c18" }, { name: "White", color: "#fbf8f3" }] }
+
   ],
 
   // ---- GIFT GUIDE (QR codes are cut from assets/BPI.png and assets/GCASH.png) ----

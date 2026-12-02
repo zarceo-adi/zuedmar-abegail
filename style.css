@@ -211,3 +211,6 @@ h2.script{font-size:clamp(2.6rem,7vw,4rem)}
 .splash.playing .tap-hint{opacity:0;animation:none}
 @keyframes tapPulse{0%,100%{opacity:.55}50%{opacity:1}}
 .section .countdown{margin:.8rem auto 0}
+
+/* move the date + place text lower (increase top to go lower) */
+.hero .date-line,.hero .place-line{position:relative;top:2.5rem}

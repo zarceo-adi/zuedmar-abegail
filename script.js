@@ -106,7 +106,7 @@
   const splash = $("#splash"), envVid = $("#envVid");
   const eL = $("#envL"), eR = $("#envR"), xL = eL.getContext("2d"), xR = eR.getContext("2d");
   const firstFrame = new Image(); firstFrame.src = "assets/envelope_first.jpg"; // shown until the video can draw (some phones won't preload video)
-  let envRAF = 0, opened = false;
+  let envRAF = 0, opened = false, cutAt = 0, onCut = null;
   envVid.muted = true;
   function sizeEnv() {
     const dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -115,6 +115,7 @@
   }
   function drawEnv() {
     envRAF = requestAnimationFrame(drawEnv);
+    if (onCut && envVid.currentTime >= cutAt) { const f = onCut; onCut = null; envVid.pause(); f(); }   // stop the video at the cut time
     const useVideo = envVid.readyState >= 2 && envVid.videoWidth;
     const src = useVideo ? envVid : (firstFrame.complete && firstFrame.naturalWidth ? firstFrame : null);
     if (!src) return;
@@ -139,13 +140,15 @@
     if (C.music) playMusic();                           // this tap is what allows audio
     envVid.muted = C.envelopeSound === false;           // set envelopeSound:false in config.js to mute the video's own sound
     let done = false;
-    const HOLD = (C.envelopeHold ?? 3) * 1000;           // pause on the last frame before the doors split
+    const HOLD = (C.envelopeHold ?? 0) * 1000;           // pause on the last frame before the doors split
     const finish = () => { if (!done) { done = true; setTimeout(openDoors, HOLD); } };
     envVid.addEventListener("ended", finish, { once: true });
     envVid.addEventListener("error", finish, { once: true });
+    cutAt = C.envelopeCut || 0;                          // config.js: envelopeCut = seconds of the video to play (0 = whole video)
+    if (cutAt) onCut = finish;
     envVid.currentTime = 0;
     envVid.play().catch(finish);
-    setTimeout(finish, 5800);                           // safety net in case "ended" never fires
+    setTimeout(finish, (cutAt || 5) * 1000 + 800);       // safety net in case "ended" never fires
   }
   splash.addEventListener("click", startOpening);
   splash.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); startOpening(); } });

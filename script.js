@@ -141,7 +141,8 @@
     if (C.music) playMusic();                           // this tap is what allows audio
     envVid.muted = C.envelopeSound === false;           // set envelopeSound:false in config.js to mute the video's own sound
     let done = false;
-    const finish = () => { if (!done) { done = true; openDoors(); } };
+    const HOLD = (C.envelopeHold ?? 3) * 1000;           // pause on the last frame before the doors split
+    const finish = () => { if (!done) { done = true; setTimeout(openDoors, HOLD); } };
     envVid.addEventListener("ended", finish, { once: true });
     envVid.addEventListener("error", finish, { once: true });
     envVid.currentTime = 0;

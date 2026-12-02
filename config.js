@@ -50,7 +50,7 @@ window.WEDDING = {
       map: "https://www.google.com/maps/search/?api=1&query=Joselito%27s+Resorts+and+Events+Place"
     }
   ],
-  dressCode: "Formal attire in burgundy, blush & gold tones",
+  dressCode: "Formal attire in burgundy, maroon, wine red & cream tones",
 
 
   // ---- Bible verse under the countdown ----
@@ -59,8 +59,8 @@ window.WEDDING = {
 
   // ---- Pictures shown between the sections (in order, top to bottom; they repeat if you run out) ----
   dividerPhotos: [
-    "assets/photo26.jpg", "assets/photo13.jpg", "assets/photo28.jpg", "assets/photo15.jpg", "assets/photo22.jpg",
-    "assets/photo30.jpg", "assets/photo11.jpg", "assets/photo25.jpg", "assets/photo8.jpg", "assets/photo1.jpg", "assets/photo16.jpg"
+    "assets/photo3.jpg", "assets/photo26.jpg", "assets/photo28.jpg", "assets/photo15.jpg", "assets/photo22.jpg",
+    "assets/photo23.jpg", "assets/photo11.jpg", "assets/photo24.jpg", "assets/photo8.jpg", "assets/photo1.jpg", "assets/photo16.jpg"
   ],
 
   // ---- THE ENTOURAGE (from assets/The Entourage.txt; add/remove groups or names freely) ----
@@ -130,7 +130,7 @@ window.WEDDING = {
     { q: "How do I RSVP?", a: "Kindly confirm your attendance by the date indicated on your invitation or through our wedding website." },
     { q: "Is RSVP required?", a: "Yes please. We need to provide our venue our final guest count by a certain date, so kindly don't skip your RSVP. It will help us plan smoothly." },
     { q: "What time should we arrive?", a: "The ceremony will strictly start at 4:00 PM.\nWe kindly ask that you arrive at the church and be seated on or before 3:30 PM." },
-    { q: "What is the dress code?", a: "Formal attire in burgundy, blush & gold tones. Please see the Attire Guide above." }
+    { q: "What is the dress code?", a: "Formal attire in burgundy, maroon, wine red & cream tones. Please see the Attire Guide above." }
   ],
 
   // Hero (first screen) slideshow. Photos crossfade every heroInterval milliseconds.
@@ -149,7 +149,7 @@ window.WEDDING = {
   gallery: [
     { h: 190, items: [{ img: "assets/photo2.jpg", w: 176 }, { img: "assets/photo28.jpg", w: 307 }] },
     { h: 181, items: [{ img: "assets/photo24.jpg", w: 300 }, { img: "assets/photo22.jpg", w: 183 }] },
-    { h: 166, items: [{ img: "assets/photo8.jpg", w: 120 }, { img: "assets/photo27.jpg", w: 244 }, { img: "assets/photo11.jpg", w: 119 }] },
+    { h: 166, items: [{ img: "assets/photo8.jpg", w: 120 }, { img: "assets/photo17.jpg", w: 244 }, { img: "assets/photo11.jpg", w: 119 }] },
     { h: 181, items: [{ img: "assets/photo14.jpg", w: 172 }, { img: "assets/photo16.jpg", w: 311 }] },
     { h: 168, items: [{ img: "assets/photo10.jpg", w: 294 }, { img: "assets/photo26.jpg", w: 189 }] }
   ],

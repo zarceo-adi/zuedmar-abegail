@@ -13,7 +13,7 @@
       el.innerHTML = `${esc(v.slice(0, i))}<br>${esc(v.slice(i + 1).trim())}`;
     } else el.textContent = v;
   });
-  // Wrap each letter of the names so a gold shimmer can travel from letter to letter
+  // Wrap each letter of the names so a shimmer can travel from letter to letter
   document.querySelectorAll(".splash h1.script, .hero h1.script").forEach((h) => {
     h.querySelectorAll("span[data-fill]").forEach((sp) => {
       let n = 0; // each name restarts at 0, so both names shimmer in step (Z with A, U with B, ...)
@@ -244,7 +244,7 @@
       x: Math.random() * cv.width, y: top ? -20 : Math.random() * cv.height,
       r: 5 + Math.random() * 7, vy: 0.5 + Math.random() * 1, vx: 0.3 - Math.random() * 0.6,
       a: Math.random() * 6.28, va: 0.01 + Math.random() * 0.03,
-      c: ["#8c1d38", "#a8324d", "#d9a5ae", "#c9a45c"][(Math.random() * 4) | 0]
+      c: ["#8c1d38", "#a8324d", "#d9a5ae", "#6d1226"][(Math.random() * 4) | 0]
     });
     const ps = Array.from({ length: n }, () => mk(false));
     (function loop() {

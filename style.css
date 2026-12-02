@@ -168,11 +168,11 @@ h2.script{font-size:clamp(2.6rem,7vw,4rem)}
 @keyframes letterGold{0%{opacity:0}12%{opacity:1}30%,100%{opacity:0}}
 
 /* swipe-up hint (phones): chevrons rise, a fingertip glides upward */
-.swipe-cue{position:absolute;bottom:5.2rem;left:50%;transform:translateX(-50%);width:70px;height:78px;display:flex;flex-direction:column;align-items:center;text-decoration:none;color:#fff}
+.swipe-cue{position:absolute;bottom:2.2rem;scale:.6;transform-origin:50% 100%;left:50%;transform:translateX(-50%);width:70px;height:78px;display:flex;flex-direction:column;align-items:center;text-decoration:none;color:#fff}
 .swipe-cue .chev{display:block;width:11px;height:11px;border-top:2px solid #e8cb7a;border-left:2px solid #e8cb7a;transform:rotate(45deg);opacity:0;animation:chev 1.8s ease-in-out infinite}
 .swipe-cue .chev:nth-child(2){margin-top:-3px;animation-delay:.25s}
 .swipe-cue .finger{position:absolute;left:50%;top:32px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--gold-grad);box-shadow:0 0 0 0 rgba(232,203,122,.55);animation:swipe 1.8s ease-in-out infinite}
-.swipe-cue small{position:absolute;bottom:0;left:0;right:0;text-align:center;font-family:'Montserrat',sans-serif;font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.swipe-cue small{position:absolute;bottom:-1rem;left:0;right:0;text-align:center;font-family:'Montserrat',sans-serif;font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;text-shadow:0 1px 6px rgba(0,0,0,.6)}
 @keyframes chev{0%{opacity:0;transform:translateY(8px) rotate(45deg)}50%{opacity:1}100%{opacity:0;transform:translateY(-6px) rotate(45deg)}}
 @keyframes swipe{0%{opacity:0;transform:translateY(16px) scale(.8)}20%{opacity:1;transform:translateY(16px) scale(1);box-shadow:0 0 0 0 rgba(232,203,122,.55)}75%{opacity:1;transform:translateY(-8px) scale(1);box-shadow:0 0 0 8px rgba(232,203,122,0)}100%{opacity:0;transform:translateY(-14px) scale(.9)}}
 
@@ -181,7 +181,7 @@ h2.script{font-size:clamp(2.6rem,7vw,4rem)}
 /* keep the whole countdown section (monogram, names, date, countdown, swipe hint) inside one screen */
 .hero{padding:3.5rem 1rem 9.5rem}
 .hero h1.script.big{font-size:clamp(2.4rem,min(12vw,9vh),7.5rem)}
-.hero .monogram{width:clamp(64px,min(20vw,12vh),115px);margin-bottom:.4rem}
+.hero .monogram{width:clamp(90px,min(28vw,18vh),160px);margin-bottom:.4rem;position:relative; top: -0.3rem}
 .hero .eyebrow{margin-bottom:.2rem}
 .hero .divider{margin:.6rem auto 1rem}
 .date-line{margin-top:clamp(.6rem,2vh,2rem);font-size:clamp(1.15rem,3.6vw,1.5rem)}

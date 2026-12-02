@@ -30,8 +30,8 @@
 <audio id="bgm" loop preload="auto"></audio>
 
 <nav class="nav" id="nav">
-  <a href="#home">Home</a><a href="#story">Story</a><a href="#details">Details</a>
-  <a href="#gallery">Gallery</a><a href="#video">Film</a><a href="#rsvp">RSVP</a>
+  <a href="#home">Home</a><a href="#gallery">Gallery</a><a href="#story">Story</a>
+  <a href="#venue">Venue</a><a href="#rsvp">RSVP</a><a href="#faqs">FAQs</a>
 </nav>
 
 <header id="home" class="hero">
@@ -44,10 +44,11 @@
     <p class="date-line" data-fill="dateText"></p>
     <p class="place-line" data-fill="venueShort"></p>
   </div>
-  <a href="#story" class="swipe-cue" aria-label="Swipe up to continue"><i class="chev"></i><i class="chev"></i><i class="finger"></i><small>Swipe up</small></a>
+  <a href="#countdown-sec" class="swipe-cue" aria-label="Swipe up to continue"><i class="chev"></i><i class="chev"></i><i class="finger"></i><small>Swipe up</small></a>
 </header>
 
-<section id="story" class="section">
+<!-- 2. COUNTDOWN + VERSE -->
+<section id="countdown-sec" class="section">
   <div class="wrap narrow reveal">
     <p class="eyebrow">Counting down to our big day</p>
     <div class="countdown" id="countdown">
@@ -57,24 +58,13 @@
       <div><b id="cd-s">00</b><small>Seconds</small></div>
     </div>
     <div class="divider"><span></span><b>&#10086;</b><span></span></div>
-    <p class="eyebrow">Our Story</p>
-    <h2 class="script">How it began</h2>
-    <div class="divider"><span></span><b>&#10086;</b><span></span></div>
-    <p class="lead" data-fill="story"></p>
+    <blockquote class="verse"><p data-fill="verseText"></p><cite data-fill="verseRef"></cite></blockquote>
   </div>
 </section>
+<div class="photo-break" aria-hidden="true"></div>
 
-<section id="details" class="section dark">
-  <div class="wrap reveal">
-    <p class="eyebrow">The Celebration</p>
-    <h2 class="script">Wedding Details</h2>
-    <div class="divider"><span></span><b>&#10086;</b><span></span></div>
-    <div class="cards" id="eventCards"></div>
-    <p class="dress">Dress Code &mdash; <span data-fill="dressCode"></span></p>
-  </div>
-</section>
-
-<section id="gallery" class="section">
+<!-- 3. MOMENTS / GALLERY -->
+<section id="gallery" class="section dark">
   <div class="wrap reveal">
     <p class="eyebrow">Moments</p>
     <h2 class="script">Our Gallery</h2>
@@ -82,7 +72,78 @@
     <div class="grid" id="galleryGrid"></div>
   </div>
 </section>
+<div class="photo-break" aria-hidden="true"></div>
 
+<!-- 4. OUR STORY -->
+<section id="story" class="section">
+  <div class="wrap narrow reveal">
+    <p class="eyebrow">Our Story</p>
+    <h2 class="script">How it began</h2>
+    <div class="divider"><span></span><b>&#10086;</b><span></span></div>
+    <p class="lead" data-fill="story"></p>
+  </div>
+</section>
+<div class="photo-break" aria-hidden="true"></div>
+
+<!-- 5. THE ENTOURAGE -->
+<section id="entourage" class="section dark">
+  <div class="wrap reveal">
+    <p class="eyebrow">With Love &amp; Gratitude</p>
+    <h2 class="script">The Entourage</h2>
+    <div class="divider"><span></span><b>&#10086;</b><span></span></div>
+    <div class="ent-grid" id="entourageGrid"></div>
+  </div>
+</section>
+<div class="photo-break" aria-hidden="true"></div>
+
+<!-- 6. WEDDING TIMELINE -->
+<section id="timeline" class="section">
+  <div class="wrap narrow reveal">
+    <p class="eyebrow">The Day</p>
+    <h2 class="script">Wedding Timeline</h2>
+    <div class="divider"><span></span><b>&#10086;</b><span></span></div>
+    <ol class="timeline" id="timelineList"></ol>
+  </div>
+</section>
+<div class="photo-break" aria-hidden="true"></div>
+
+<!-- 7. VENUE -->
+<section id="venue" class="section dark">
+  <div class="wrap reveal">
+    <p class="eyebrow">The Celebration</p>
+    <h2 class="script">Venue</h2>
+    <div class="divider"><span></span><b>&#10086;</b><span></span></div>
+    <div class="cards" id="eventCards"></div>
+  </div>
+</section>
+<div class="photo-break" aria-hidden="true"></div>
+
+<!-- 8. ATTIRE GUIDE -->
+<section id="attire" class="section">
+  <div class="wrap narrow reveal">
+    <p class="eyebrow">What to Wear</p>
+    <h2 class="script">Attire Guide</h2>
+    <div class="divider"><span></span><b>&#10086;</b><span></span></div>
+    <p class="lead" data-fill="dressCode"></p>
+    <div class="swatches" id="swatches"></div>
+    <p class="attire-note" data-fill="attireNote"></p>
+  </div>
+</section>
+<div class="photo-break" aria-hidden="true"></div>
+
+<!-- 9. GIFT GUIDE -->
+<section id="gifts" class="section dark">
+  <div class="wrap narrow reveal">
+    <p class="eyebrow">With Gratitude</p>
+    <h2 class="script">Gift Guide</h2>
+    <div class="divider"><span></span><b>&#10086;</b><span></span></div>
+    <p class="lead" data-fill="giftNote"></p>
+    <div class="cards gift-cards" id="giftCards"></div>
+  </div>
+</section>
+<div class="photo-break" aria-hidden="true"></div>
+
+<!-- 10. PRENUP VIDEO -->
 <section id="video" class="section dark">
   <div class="wrap narrow reveal">
     <p class="eyebrow">Prenup Film</p>
@@ -92,7 +153,9 @@
     <p class="hint light">The background music pauses while the film plays.</p>
   </div>
 </section>
+<div class="photo-break" aria-hidden="true"></div>
 
+<!-- 11. RSVP -->
 <section id="rsvp" class="section">
   <div class="wrap narrow reveal">
     <p class="eyebrow">Kindly Reply</p>
@@ -113,7 +176,19 @@
     </form>
   </div>
 </section>
+<div class="photo-break" aria-hidden="true"></div>
 
+<!-- 12. FAQS -->
+<section id="faqs" class="section">
+  <div class="wrap narrow reveal">
+    <p class="eyebrow">Good to Know</p>
+    <h2 class="script">FAQs</h2>
+    <div class="divider"><span></span><b>&#10086;</b><span></span></div>
+    <div class="faq" id="faqList"></div>
+  </div>
+</section>
+
+<!-- 13. FOOTER -->
 <footer class="footer">
   <h3 class="script"><span data-fill="groom">Groom</span> <i>and</i> <span data-fill="bride">Bride</span></h3>
   <p data-fill="hashtag"></p>

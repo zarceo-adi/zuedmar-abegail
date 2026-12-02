@@ -54,6 +54,20 @@
       <a class="map" href="${esc(e.map)}" target="_blank" rel="noopener">View Map</a>
     </div>`).join("");
 
+  /* ---- entourage, timeline, attire swatches, gifts, FAQs, photos between sections ---- */
+  $("#entourageGrid").innerHTML = (C.entourage || []).map((g) => `
+    <div class="ent-group"><h3>${esc(g.title)}</h3>${g.names.map((n) => `<p>${esc(n)}</p>`).join("")}</div>`).join("");
+  $("#timelineList").innerHTML = (C.timeline || []).map((t) => `
+    <li><span class="t-time">${esc(t.time)}</span><div><h3>${esc(t.title)}</h3>${t.note ? `<p>${esc(t.note)}</p>` : ""}</div></li>`).join("");
+  $("#swatches").innerHTML = (C.swatches || []).map((c) => `
+    <div class="swatch"><i style="background:${esc(c.color)}"></i><small>${esc(c.name)}</small></div>`).join("");
+  $("#giftCards").innerHTML = (C.gifts || []).map((g) => `
+    <div class="card"><h3>${esc(g.label)}</h3><p>${esc(g.detail)}</p></div>`).join("");
+  $("#faqList").innerHTML = (C.faqs || []).map((f) => `
+    <details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("");
+  const breaks = document.querySelectorAll(".photo-break"), dp = C.dividerPhotos || [];
+  breaks.forEach((el, i) => { if (dp.length) el.style.backgroundImage = `url("${dp[i % dp.length]}")`; else el.style.display = "none"; });
+
   /* ---- gallery + lightbox ---- */
   const grid = $("#galleryGrid"), lb = $("#lightbox"), lbImg = lb.querySelector("img");
   grid.innerHTML = C.photos.map((p, i) =>

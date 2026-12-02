@@ -81,14 +81,12 @@
   /* ---- music ---- */
   const bgm = $("#bgm"), mbtn = $("#musicBtn");
   let musicWanted = false;
-  const cap = $("#musicCaption");
-  const hideMusicUI = () => { mbtn.style.display = "none"; cap.style.display = "none"; };
+  const hideMusicUI = () => { mbtn.style.display = "none"; };
   if (C.music) bgm.src = C.music; else hideMusicUI();
   bgm.volume = 0.6;
   bgm.addEventListener("error", hideMusicUI);
-  cap.addEventListener("click", () => mbtn.click());
   // caption shows only while the music is not playing
-  const setPlaying = (on) => { mbtn.classList.toggle("playing", on); cap.classList.toggle("off", on); };
+  const setPlaying = (on) => { mbtn.classList.toggle("playing", on) };
   function playMusic() { musicWanted = true; return bgm.play().then(() => setPlaying(true)).catch(() => setPlaying(false)); }
   function pauseMusic() { bgm.pause(); setPlaying(false); }
   mbtn.addEventListener("click", () => {

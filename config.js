@@ -59,8 +59,8 @@ window.WEDDING = {
 
   // ---- Pictures shown between the sections (in order, top to bottom; they repeat if you run out) ----
   dividerPhotos: [
-    "assets/photo3.jpg", "assets/photo26.jpg", "assets/photo28.jpg", "assets/photo15.jpg", "assets/photo22.jpg",
-    "assets/photo23.jpg", "assets/photo11.jpg", "assets/photo24.jpg", "assets/photo8.jpg", "assets/photo1.jpg", "assets/photo16.jpg"
+    "assets/photo3.jpg", "assets/photo28.jpg", "assets/photo15.jpg", "assets/photo22.jpg", "assets/photo23.jpg",
+    "assets/photo11.jpg", "assets/photo24.jpg", "assets/photo8.jpg", "assets/photo1.jpg", "assets/photo16.jpg"
   ],
 
   // ---- THE ENTOURAGE (from assets/The Entourage.txt; add/remove groups or names freely) ----

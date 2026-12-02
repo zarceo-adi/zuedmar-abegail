@@ -168,7 +168,7 @@ h2.script{font-size:clamp(2.6rem,7vw,4rem)}
 @keyframes letterGold{0%{opacity:0}12%{opacity:1}30%,100%{opacity:0}}
 
 /* swipe-up hint (phones): chevrons rise, a fingertip glides upward */
-.swipe-cue{position:absolute;bottom:1.6rem;scale:.6;transform-origin:50% 100%;left:50%;transform:translateX(-50%);width:70px;height:78px;display:flex;flex-direction:column;align-items:center;text-decoration:none;color:#fff}
+.swipe-cue{position:absolute;bottom:1.2rem;scale:.6;transform-origin:50% 100%;left:50%;transform:translateX(-50%);width:70px;height:78px;display:flex;flex-direction:column;align-items:center;text-decoration:none;color:#fff}
 .swipe-cue .chev{display:block;width:11px;height:11px;border-top:2px solid #e8cb7a;border-left:2px solid #e8cb7a;transform:rotate(45deg);opacity:0;animation:chev 1.8s ease-in-out infinite}
 .swipe-cue .chev:nth-child(2){margin-top:-3px;animation-delay:.25s}
 .swipe-cue .finger{position:absolute;left:50%;top:32px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--gold-grad);box-shadow:0 0 0 0 rgba(232,203,122,.55);animation:swipe 1.8s ease-in-out infinite}
@@ -213,4 +213,7 @@ h2.script{font-size:clamp(2.6rem,7vw,4rem)}
 .section .countdown{margin:.8rem auto 0}
 
 /* move the date + place text lower (increase top to go lower) */
-.hero .date-line,.hero .place-line{position:relative;top:2.5rem}
+.hero .date-line,.hero .place-line{position:relative;top:6rem}
+
+/* center "You are invited..." + names + line between the monogram and the date (increase top to go lower) */
+.hero .eyebrow,.hero h1.script.big,.hero .divider{position:relative;top:2rem}

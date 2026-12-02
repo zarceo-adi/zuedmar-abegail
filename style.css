@@ -181,7 +181,7 @@ h2.script{font-size:clamp(2.6rem,7vw,4rem)}
 /* keep the whole countdown section (monogram, names, date, countdown, swipe hint) inside one screen */
 .hero{padding:3.5rem 1rem 9.5rem}
 .hero h1.script.big{font-size:clamp(2.4rem,min(12vw,9vh),7.5rem)}
-.hero .monogram{width:clamp(90px,min(28vw,18vh),160px);margin-bottom:.4rem;position:relative; top: -0.3rem}
+.hero .monogram{width:clamp(110px,min(38vw,22vh),180px);margin-bottom:.4rem;position:relative; top: -0.3rem}
 .hero .eyebrow{margin-bottom:.2rem}
 .hero .divider{margin:.6rem auto 1rem}
 .date-line{margin-top:clamp(.6rem,2vh,2rem);font-size:clamp(1.15rem,3.6vw,1.5rem)}
@@ -189,7 +189,7 @@ h2.script{font-size:clamp(2.6rem,7vw,4rem)}
 /* short screens (small laptops, phones in landscape): tighten so the swipe hint stays in view */
 @media (max-height:790px){
   .hero{padding:3.2rem 1rem 8.2rem}
-  .hero .monogram{width:54px}
+/*  .hero .monogram{width:54px}*/
   .hero .divider{margin:.2rem auto .5rem}
   .date-line{font-size:1.05rem;line-height:1.35;margin-top:.3rem}
   .place-line{font-size:.9rem;margin-top:.3rem;margin-bottom:.7rem}

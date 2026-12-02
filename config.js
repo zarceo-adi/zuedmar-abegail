@@ -60,8 +60,8 @@ window.WEDDING = {
 
   // Envelope opening video (assets/envelope_opening_5s.mp4). Set envelopeSound:false to mute its own audio.
   envelopeSound: false,
-  envelopeCut: 2.5,   // play only the first 2.5 seconds of the envelope video, then split (0 = play all 5 s)
-  envelopeHold: 0,    // seconds to pause on the last frame before the doors split
+  envelopeCut: 0,     // seconds of the video to play (0 = play all 5 s)
+  envelopeHold: 3,    // seconds to pause on the last frame before the doors split
 
   // Background music file (put your mp3 in assets/). Leave "" for none.
   music: "assets/music.mp3",

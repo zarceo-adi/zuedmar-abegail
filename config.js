@@ -7,7 +7,7 @@ window.WEDDING = {
 
   // Wedding date & time (local time).  Format: YYYY-MM-DDTHH:MM:SS
   dateISO: "2027-02-07T15:30:00",
-  dateText: "Sunday, February 7, 2027",
+  dateText: "Sunday, 02.07.2027",
   venueShort: "Joselito's Resorts and Events Place",
 
   story: "From schoolmates to forever — here is our journey.",
@@ -67,7 +67,7 @@ window.WEDDING = {
   entourage: [
     {"title": "Officiating Minister", "names": ["Pastor Raul Aragon"]},
     {"title": "Parents", "note": "With the blessings of our beloved parents", "side": [["Mr. Zuedy Arceo", "Mrs. Marites Arceo"], ["Mr. Danilo Madredio", "Mrs. Erlinda Madredio"]]},
-    {"title": "Principal Sponsors", "cols": 2, "side": [["Ptr. Rodolfo Garcia", "Engr. Rommel Mampusti", "Mr. Bien Del Rosario", "Mr. Raymonte Bienes", "Mr. David Jacobson", "Mr. Anthony Buenavista", "Mr. Jerwell Encina", "Engr. Johnny Gealon", "Mr. Randy Amparo", "Mr. Rookie Delatorre", "Mr. Rowel Elca"], ["Ptra. Amelita Garcia", "Mrs. Theresa Mampusti", "Mrs. Nitz Del Rosario", "Mrs. Arlene Ramos", "Mrs. Ginger Jacobson", "Mrs. Gerard Buenavista", "Mrs. Emily Encina", "Mrs. Anna Genovania", "Ms. Shyreene Legisma", "Mrs. Daisy Napao", "Mrs. April Mendoza"]]},
+    {"title": "Principal Sponsors", "cols": 2, "side": [["Ptr. Rodolfo Garcia", "Engr. Rommel Mampusti", "Mr. Bien Del Rosario", "Mr. Raymonte Bienes", "Mr. David Jacobson", "Mr. Anthony Buenavista", "Mr. Jerwell Encina", "Engr. Johnny Gealon", "Mr. Randy Amparo", "Mr. Rookie Delatorre", "Mr. Rowel Elca"], ["Ptra. Amelita Garcia", "Mrs. Theresa Mampusti", "Mrs. Nenita Del Rosario", "Mrs. Arlene Ramos", "Mrs. Ginger Jacobson", "Mrs. Gerard Buenavista", "Mrs. Emily Encina", "Mrs. Anna Genovania", "Ms. Shyreene Legisma", "Mrs. Daisy Napao", "Mrs. April Mendoza"]]},
     {"title": "Best Man", "names": ["Zuedy Arceo, Jr."]},
     {"title": "Maid of Honor", "names": ["Althea Madredio"]},
     {"title": "Secondary Sponsors", "subs": [{"label": "Candle", "names": ["Mark Zyrus Arceo", "Liezel Cederia"]}, {"label": "Cord", "names": ["Jomarie Sadicon", "Samantha Narcisa"]}, {"label": "Veil", "names": ["Jedidio Mirabuna", "Caroline Arceo"]}]},
@@ -173,7 +173,7 @@ window.WEDDING = {
   // Prenup video. Use ONE of these:
   //   youtube: "VIDEO_ID"   (the part after v= in the YouTube link; set Unlisted if private)
   //   file:    "assets/prenup.mp4"
-  video: { youtube: "xciIaUCuJK4", file: "", poster: "assets/photo2.jpg" },
+  video: { youtube: "7sI0Z3-5dH8", file: "", poster: "assets/photo2.jpg" },
 
   // Envelope opening video (assets/envelope_opening_5s.mp4). Set envelopeSound:false to mute its own audio.
   envelopeSound: false,
@@ -186,13 +186,13 @@ window.WEDDING = {
   // RSVP: pick one.
   //  - email: guests' RSVP opens their email app addressed to you
   //  - formUrl: a Google Form link (guests are sent there instead)
-  rsvp: { email: "you@example.com", formUrl: "", deadline: "May 12, 2027" },
-  rsvpNote: "Kindly let us know by May 12, 2027 if you will be able to join us.",
+  rsvp: { email: "you@example.com", formUrl: "", deadline: "January 07, 2027" },
+  rsvpNote: "Kindly let us know by January 07, 2027 if you will be able to join us.",
 
   // ---- FOOTER ----
   footerNote: "With love and gratitude, we can't wait to celebrate our special day with you.",
   snapTitle: "Snap & Share",
   snapLine1: "Help us capture the love! \u2661",
   snapLine2: "Tag your photos & stories using:",
-  hashtag: "#ABeautifulBeginningWithZUED"
+  hashtag: "#ABEautifulBeginningWithZUED"
 };

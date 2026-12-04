@@ -324,25 +324,13 @@
       }
     }, 900);
   };
-  nameIn.addEventListener("input", checkName);
+  nameIn.addEventListener("input", () => { $("#formMsg").textContent = ""; checkName(); }); // typing a new name clears the previous thank-you line
   nameIn.addEventListener("keydown", (e) => { if (e.key === "Enter") e.preventDefault(); }); // Enter doesn't submit the form from the name box
 
   // Choosing a response reveals the optional Message box and the Send RSVP button
   $("#attend").addEventListener("change", (e) => { $("#rsvpSend").hidden = !e.target.value; });
 
-  // Pie graph of accepted vs declined, read from the Google Sheet (via the Apps Script web app)
   const scriptUrl = (C.rsvp && C.rsvp.scriptUrl) || "";
-  const drawPie = (yes, no) => {
-    const tot = yes + no; if (!tot) return;
-    $("#rsvpPie").style.background = `conic-gradient(#6d1226 0 ${(yes / tot) * 360}deg, #d9a5ae 0)`;
-    $("#pieYes").textContent = `Joyfully accepts: ${yes}`; $("#pieNo").textContent = `Regretfully declines: ${no}`;
-    $("#rsvpChart").hidden = false;
-  };
-  const loadStats = () => {
-    if (!scriptUrl) return;
-    fetch(scriptUrl).then((r) => r.json()).then((d) => { if (d && d.ok) drawPie(d.accepted, d.declined); }).catch(() => {});
-  };
-  loadStats();
 
   // Confirm RSVP: save the answer as a row in the Google Sheet
   $("#rsvpForm").addEventListener("submit", (e) => {
@@ -354,11 +342,11 @@
     btn.disabled = true; msg.textContent = "Sending your RSVP...";
     fetch(scriptUrl, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify({ name: pickedName, response: f.attend.value, message: f.msg.value.trim() }) })
-      .then(() => {
-        msg.textContent = f.attend.value === "Joyfully accepts"
-          ? `Thank you, ${pickedName}! We can't wait to celebrate with you.`
-          : `Thank you for letting us know, ${pickedName}. You will be missed.`;
-        setTimeout(loadStats, 2000); // refresh the pie graph once the sheet is updated
+      .then(() => { // saved: clear everything so the guest can RSVP another person right away, but keep the thank-you line
+        const who = pickedName, yes = f.attend.value === "Joyfully accepts";
+        f.reset(); nameIn.value = ""; checkName(); // checkName() with an empty box resets the status line, hides the fields and clears the selection
+        $("#rsvpSend").hidden = true;
+        msg.textContent = yes ? `Thank you, ${who}! Your RSVP is confirmed. We can't wait to see you.` : `Thank you for letting us know, ${who}. You will be missed.`;
       })
       .catch(() => { msg.textContent = "Sorry, something went wrong. Please try again."; })
       .finally(() => { btn.disabled = false; });

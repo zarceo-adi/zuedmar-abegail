@@ -167,20 +167,37 @@
 <!-- 11. RSVP -->
 <section id="rsvp" class="section">
   <div class="wrap narrow reveal">
-    <p class="eyebrow">Kindly Reply</p>
     <h2 class="script">RSVP</h2>
+    <p class="eyebrow">The favour of your reply is requested</p>
     <div class="divider"><span></span><b>&#10086;</b><span></span></div>
     <p class="lead" data-fill="rsvpNote"></p>
+    <p class="lead" data-fill="rsvpNote2" style="font-weight:1000"></p>
     <form id="rsvpForm" class="form" novalidate>
-      <input name="name" placeholder="Full name" required autocomplete="name">
-      <select name="attend" required>
-        <option value="">Will you attend?</option>
-        <option>Joyfully accepts</option>
-        <option>Regretfully declines</option>
-      </select>
-      <input name="guests" type="number" min="1" max="10" placeholder="Number of guests">
-      <textarea name="msg" rows="3" placeholder="A message for the couple (optional)"></textarea>
-      <button class="btn" type="submit">Send RSVP</button>
+      <div class="field guest-field">
+        <label for="guestName">Guest Name</label>
+        <div class="input-wrap">
+          <input id="guestName" name="name" placeholder="Enter your name and select the your name on the list." required autocomplete="off" role="combobox" aria-expanded="false" aria-controls="guestList" aria-autocomplete="list">
+          <ul id="guestList" class="guest-list" role="listbox" hidden></ul>
+        </div>
+        <p id="guestStatus" class="guest-status" role="status">Ready - enter your name above</p>
+      </div>
+      <div id="rsvpRest" hidden>
+        <div class="field">
+          <label for="attend">Attendance</label>
+          <select id="attend" name="attend" required>
+            <option value="">Select your response</option>
+            <option>Joyfully accepts</option>
+            <option>Regretfully declines</option>
+          </select>
+        </div>
+        <div id="rsvpSend" hidden>
+          <div class="field">
+            <label for="rsvpMsg">Message</label>
+            <textarea id="rsvpMsg" name="msg" rows="4" placeholder="Wedding preparations are stressful! Could you send us a message or a joke to lighten up these busy days? (Optional)"></textarea>
+          </div>
+          <button class="btn" type="submit">Send RSVP</button>
+        </div>
+      </div>
       <p id="formMsg" class="hint" role="status"></p>
     </form>
   </div>
@@ -210,6 +227,7 @@
 
 <div id="lightbox" class="lightbox" hidden><img alt=""><button aria-label="Close">&times;</button></div>
 
+<script src="assets/guest_list.js"></script>
 <script src="config.js"></script>
 <script src="script.js"></script>
 </body>

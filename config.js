@@ -187,7 +187,8 @@ window.WEDDING = {
   //  - email: guests' RSVP opens their email app addressed to you
   //  - formUrl: a Google Form link (guests are sent there instead)
   rsvp: { email: "you@example.com", formUrl: "", deadline: "January 07, 2027" },
-  rsvpNote: "Kindly let us know by January 07, 2027 if you will be able to join us.",
+  rsvpNote: "Every seat is reserved with love and intention.",
+  rsvpNote2: "Kindly confirm your attendance below.",
 
   // ---- FOOTER ----
   footerNote: "With love and gratitude, we can't wait to celebrate our special day with you.",

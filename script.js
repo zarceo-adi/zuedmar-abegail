@@ -216,12 +216,78 @@
   }
 
   /* ---- RSVP ---- */
+  // Guest-name search: matches what the guest types against assets/guest_list.csv
+  let guests = [], pickedName = "";
+  const nameIn = $("#guestName"), listEl = $("#guestList"), restEl = $("#rsvpRest");
+  const parseCsv = (txt) => {
+    const rows = txt.replace(/^﻿/, "").split(/\r?\n/).map((l) => {
+      const out = []; let cur = "", q = false;
+      for (const ch of l) {
+        if (ch === '"') q = !q;
+        else if (ch === "," && !q) { out.push(cur.trim()); cur = ""; }
+        else cur += ch;
+      }
+      out.push(cur.trim()); return out;
+    }).filter((r) => r.some(Boolean));
+    if (!rows.length) return [];
+    const hi = rows[0].findIndex((h) => /name/i.test(h)); // header row has a "name" column?
+    const col = hi >= 0 ? hi : 0, body = hi >= 0 ? rows.slice(1) : rows;
+    return body.map((r) => r[col]).filter(Boolean);
+  };
+  // Try the CSV first (live file); if the browser blocks it (page opened by double-click), use the copy in assets/guest_list.js
+  fetch("assets/guest_list.csv").then((r) => { if (!r.ok) throw 0; return r.text(); })
+    .catch(() => window.GUEST_CSV || Promise.reject())
+    .then((t) => { guests = parseCsv(t); })
+    .catch(() => { $("#formMsg").textContent = "The guest list could not be loaded. Please try again later."; });
+
+  let items = [], act = -1;
+  const closeList = () => { listEl.hidden = true; nameIn.setAttribute("aria-expanded", "false"); act = -1; };
+  const statusEl = $("#guestStatus"), READY = "Ready - enter your name above";
+  const pick = (n) => {
+    pickedName = n; nameIn.value = n; closeList(); restEl.hidden = false; $("#formMsg").textContent = "";
+    statusEl.textContent = "Invitation found. Welcome, " + n + "."; statusEl.classList.add("found");
+  };
+  const showMatches = () => {
+    const q = nameIn.value.trim().toLowerCase();
+    if (nameIn.value !== pickedName) { // typing again clears the selection
+      pickedName = ""; restEl.hidden = true; statusEl.textContent = READY; statusEl.classList.remove("found");
+    }
+    if (!q) { closeList(); return; }
+    items = guests.filter((g) => g.toLowerCase().includes(q)).slice(0, 8);
+    listEl.innerHTML = "";
+    if (!items.length) {
+      const li = document.createElement("li"); li.className = "none"; li.textContent = "No match found. Please check the spelling.";
+      listEl.appendChild(li);
+    } else items.forEach((n, i) => {
+      const li = document.createElement("li"); li.setAttribute("role", "option"); li.textContent = n;
+      li.addEventListener("mousedown", (e) => { e.preventDefault(); pick(n); }); // mousedown so it fires before the input loses focus
+      listEl.appendChild(li);
+    });
+    act = -1; listEl.hidden = false; nameIn.setAttribute("aria-expanded", "true");
+  };
+  nameIn.addEventListener("input", showMatches);
+  nameIn.addEventListener("focus", () => { if (!pickedName && nameIn.value.trim()) showMatches(); });
+  nameIn.addEventListener("blur", closeList);
+  nameIn.addEventListener("keydown", (e) => {
+    const lis = [...listEl.querySelectorAll("li[role=option]")];
+    if (e.key === "Escape") closeList();
+    else if (lis.length && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
+      e.preventDefault();
+      act = (act + (e.key === "ArrowDown" ? 1 : -1) + lis.length) % lis.length;
+      lis.forEach((li, i) => li.classList.toggle("active", i === act));
+    } else if (e.key === "Enter" && !listEl.hidden) { e.preventDefault(); if (act >= 0) pick(items[act]); }
+  });
+
+  // Choosing a response reveals the optional Message box and the Send RSVP button
+  $("#attend").addEventListener("change", (e) => { $("#rsvpSend").hidden = !e.target.value; });
+
   $("#rsvpForm").addEventListener("submit", (e) => {
     e.preventDefault();
     const f = e.target, msg = $("#formMsg");
-    if (!f.name.value.trim() || !f.attend.value) { msg.textContent = "Please add your name and reply."; return; }
+    if (!pickedName) { msg.textContent = "Please select your name from the list."; return; }
+    if (!f.attend.value) { msg.textContent = "Please select your response."; return; }
     if (C.rsvp.formUrl) { window.open(C.rsvp.formUrl, "_blank", "noopener"); return; }
-    const body = `Name: ${f.name.value}\nReply: ${f.attend.value}\nGuests: ${f.guests.value || 1}\nMessage: ${f.msg.value}`;
+    const body = `Name: ${f.name.value}\nReply: ${f.attend.value}\nMessage: ${f.msg.value.trim() || "(none)"}`;
     location.href = `mailto:${C.rsvp.email}?subject=${encodeURIComponent("RSVP — " + f.name.value)}&body=${encodeURIComponent(body)}`;
     msg.textContent = "Thank you! Your email app should open — just press send.";
   });

@@ -449,3 +449,6 @@ h2.script{font-size:clamp(2.6rem,7vw,4rem)}
 /* RSVP: smaller "The favour of your reply..." and "Kindly confirm..." lines */
 #rsvp .eyebrow{font-size:.6rem;letter-spacing:.3em}
 #rsvp [data-fill=rsvpNote2]{font-size:.62rem;letter-spacing:.25em}
+
+/* mobile scroll fix: overflow-x:hidden on <body> can make phones scroll the wrong container and jump; "clip" hides the overflow without that side effect */
+@supports (overflow:clip){ body{overflow-x:clip} }

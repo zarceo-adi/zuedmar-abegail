@@ -347,6 +347,7 @@
         f.reset(); nameIn.value = ""; checkName(); // checkName() with an empty box resets the status line, hides the fields and clears the selection
         $("#rsvpSend").hidden = true;
         msg.textContent = yes ? `Thank you, ${who}! Your RSVP is confirmed. We can't wait to see you.` : `Thank you for letting us know, ${who}. You will be missed.`;
+        requestAnimationFrame(() => msg.scrollIntoView({ behavior: "smooth", block: "center" })); // the form just shrank: re-center the thank-you line on screen
       })
       .catch(() => { msg.textContent = "Sorry, something went wrong. Please try again."; })
       .finally(() => { btn.disabled = false; });

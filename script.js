@@ -216,9 +216,10 @@
   }
 
   /* ---- RSVP ---- */
+  $("#rsvpDeadline").textContent = (C.rsvp && C.rsvp.deadline) || ""; // deadline date comes from rsvp.deadline in config.js
   // Guest-name search: matches what the guest types against assets/guest_list.csv
-  let guests = [], pickedName = "";
-  const nameIn = $("#guestName"), listEl = $("#guestList"), restEl = $("#rsvpRest");
+  let guests = [], pickedName = "", titles = {};
+  const nameIn = $("#guestName"), restEl = $("#rsvpRest");
   const parseCsv = (txt) => {
     const rows = txt.replace(/^﻿/, "").split(/\r?\n/).map((l) => {
       const out = []; let cur = "", q = false;
@@ -232,6 +233,12 @@
     if (!rows.length) return [];
     const hi = rows[0].findIndex((h) => /name/i.test(h)); // header row has a "name" column?
     const col = hi >= 0 ? hi : 0, body = hi >= 0 ? rows.slice(1) : rows;
+    const gi = hi >= 0 ? rows[0].findIndex((h) => /gender/i.test(h)) : -1, si = hi >= 0 ? rows[0].findIndex((h) => /status/i.test(h)) : -1;
+    titles = {}; // Gender M -> Mr.; F + Status W (married) -> Mrs.; F otherwise (single) -> Ms.
+    body.forEach((r) => {
+      const g = (gi >= 0 ? r[gi] || "" : "").trim().toUpperCase()[0], st = (si >= 0 ? r[si] || "" : "").trim().toUpperCase()[0];
+      if (r[col]) titles[r[col]] = g === "M" ? "Mr." : g === "F" ? (st === "W" ? "Mrs." : "Ms.") : "";
+    });
     return body.map((r) => r[col]).filter(Boolean);
   };
   // Try the CSV first (live file); if the browser blocks it (page opened by double-click), use the copy in assets/guest_list.js
@@ -240,56 +247,121 @@
     .then((t) => { guests = parseCsv(t); })
     .catch(() => { $("#formMsg").textContent = "The guest list could not be loaded. Please try again later."; });
 
-  let items = [], act = -1;
-  const closeList = () => { listEl.hidden = true; nameIn.setAttribute("aria-expanded", "false"); act = -1; };
-  const statusEl = $("#guestStatus"), READY = "Ready - enter your name above";
-  const pick = (n) => {
-    pickedName = n; nameIn.value = n; closeList(); restEl.hidden = false; $("#formMsg").textContent = "";
-    statusEl.textContent = "Invitation found. Welcome, " + n + "."; statusEl.classList.add("found");
-  };
-  const showMatches = () => {
-    const q = nameIn.value.trim().toLowerCase();
-    if (nameIn.value !== pickedName) { // typing again clears the selection
-      pickedName = ""; restEl.hidden = true; statusEl.textContent = READY; statusEl.classList.remove("found");
+  // Smart name check (no suggestion list): the typed name needs at least 2 real name words that match one guest
+  // (middle names/initials/titles are ignored, small typos are forgiven). A first name alone is never counted.
+  const statusEl = $("#guestStatus"), READY = "Ready? Enter your name above.", SEARCHING = "Searching the guest list for your name...";
+  const NOISE = new Set(["ma", "mr", "mrs", "ms", "miss", "mx", "dr", "engr", "ptr", "ptra", "atty", "jr", "junior", "sr", "ii", "iii"]);
+  const words = (x) => x.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
+    .split(/[^a-z0-9]+/).filter((w) => w.length > 1 && !NOISE.has(w)); // drops initials ("V."), titles, punctuation
+  const dist = (a, b) => { // edit distance (typos)
+    let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) {
+      const cur = [i];
+      for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = cur;
     }
-    if (!q) { closeList(); return; }
-    items = guests.filter((g) => g.toLowerCase().includes(q)).slice(0, 8);
-    listEl.innerHTML = "";
-    if (!items.length) {
-      const li = document.createElement("li"); li.className = "none"; li.textContent = "No match found. Please check the spelling.";
-      listEl.appendChild(li);
-    } else items.forEach((n, i) => {
-      const li = document.createElement("li"); li.setAttribute("role", "option"); li.textContent = n;
-      li.addEventListener("mousedown", (e) => { e.preventDefault(); pick(n); }); // mousedown so it fires before the input loses focus
-      listEl.appendChild(li);
-    });
-    act = -1; listEl.hidden = false; nameIn.setAttribute("aria-expanded", "true");
+    return prev[b.length];
   };
-  nameIn.addEventListener("input", showMatches);
-  nameIn.addEventListener("focus", () => { if (!pickedName && nameIn.value.trim()) showMatches(); });
-  nameIn.addEventListener("blur", closeList);
-  nameIn.addEventListener("keydown", (e) => {
-    const lis = [...listEl.querySelectorAll("li[role=option]")];
-    if (e.key === "Escape") closeList();
-    else if (lis.length && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
-      e.preventDefault();
-      act = (act + (e.key === "ArrowDown" ? 1 : -1) + lis.length) % lis.length;
-      lis.forEach((li, i) => li.classList.toggle("active", i === act));
-    } else if (e.key === "Enter" && !listEl.hidden) { e.preventDefault(); if (act >= 0) pick(items[act]); }
-  });
+  const allowed = (w) => (w.length <= 3 ? 0 : w.length <= 6 ? 1 : 2); // longer words forgive more typos
+  const isJr = (t) => /(^|[^a-z])(jr|junior)([^a-z]|$)/i.test(t); // "Jr." / "Junior" tells apart father and son with the same name
+  const guestWords = [], guestLasts = []; // cached per guest list (all words, and the last word of each name, e.g. both sides of "A / B")
+  const score = (qw, gw, lasts) => { // match cost (lower is better): the typed last name must match a guest last name AND at least one other typed word must match; extra typed words are tolerated; else -1
+    const used = new Set(); let total = 0;
+    const lw = qw[qw.length - 1]; let lbest = null, ld = 99;
+    lasts.forEach((g) => { const d = dist(lw, g); if (d < ld && d <= allowed(lw)) { ld = d; lbest = g; } });
+    if (lbest === null) return -1;
+    used.add(gw.indexOf(lbest)); total += ld;
+    let hits = 0;
+    for (const w of qw.slice(0, -1)) {
+      let best = -1, bd = 99;
+      gw.forEach((g, i) => { if (used.has(i)) return; const d = dist(w, g); if (d < bd && d <= allowed(w)) { bd = d; best = i; } });
+      if (best < 0) { total += 0.3; continue; } // extra typed word (e.g. a second name the list doesn't have): allowed, but a weaker match
+      used.add(best); total += bd; hits++;
+    }
+    return hits ? total : -1; // besides the last name, at least one typed word must match
+  };
+  const findGuest = (text) => { // -> { name } | { ambiguous: true } | null
+    const qw = words(text), qJr = isJr(text);
+    if (qw.length < 2) return null; // first name only does not count
+    if (guestWords.length !== guests.length) {
+      guestWords.length = guestLasts.length = 0;
+      guests.forEach((g) => { guestWords.push(words(g)); guestLasts.push(g.split(/[\/&]/).map((p) => words(p).pop()).filter(Boolean)); });
+    }
+    let best = [], bs = 99;
+    guests.forEach((g, i) => {
+      let sc = score(qw, guestWords[i], guestLasts[i]);
+      if (sc >= 0 && isJr(g) !== qJr) sc += 0.5; // prefer the guest whose Jr. matches what was typed (a half-typo tiebreaker)
+      if (sc < 0) return;
+      if (sc < bs) { bs = sc; best = [g]; } else if (sc === bs) best.push(g);
+    });
+    if (!best.length) return null;
+    return new Set(best).size === 1 ? { name: best[0] } : { ambiguous: true };
+  };
+  // Auto search: shows the spinner while typing, then checks the guest list shortly after the guest stops typing
+  let searchTimer = 0;
+  // Name as shown to the guest: Mr./Mrs./Ms. from the Gender + Status columns (replaces any Mr./Mrs./Ms. already typed in the list)
+  const withTitle = (n) => { const t = titles[n]; return t ? t + " " + n.replace(/^(mr|mrs|ms|miss)\.?\s+/i, "") : n; };
+  const checkName = () => {
+    const raw = nameIn.value.trim();
+    clearTimeout(searchTimer);
+    pickedName = ""; restEl.hidden = true; statusEl.classList.remove("found", "searching", "notfound");
+    if (!raw) { statusEl.textContent = READY; return; }
+    statusEl.textContent = SEARCHING; statusEl.classList.add("searching");
+    searchTimer = setTimeout(() => {
+      statusEl.classList.remove("searching");
+      if (words(raw).length < 2) { // first name only does not count
+        statusEl.textContent = "Please enter both your first and last name."; statusEl.classList.add("notfound"); return;
+      }
+      const hit = findGuest(raw);
+      if (hit && hit.name) {
+        pickedName = withTitle(hit.name); restEl.hidden = false; $("#formMsg").textContent = "";
+        statusEl.textContent = "Invitation found. Welcome, " + pickedName + "."; statusEl.classList.add("found");
+      } else if (hit) {
+        statusEl.textContent = "More than one guest matches. Please type your full name."; statusEl.classList.add("notfound");
+      } else {
+        statusEl.textContent = "You are not on the guest list. I'm so sorry. Please check the spelling, or contact us if you think this is a mistake.";
+        statusEl.classList.add("notfound");
+      }
+    }, 900);
+  };
+  nameIn.addEventListener("input", checkName);
+  nameIn.addEventListener("keydown", (e) => { if (e.key === "Enter") e.preventDefault(); }); // Enter doesn't submit the form from the name box
 
   // Choosing a response reveals the optional Message box and the Send RSVP button
   $("#attend").addEventListener("change", (e) => { $("#rsvpSend").hidden = !e.target.value; });
 
+  // Pie graph of accepted vs declined, read from the Google Sheet (via the Apps Script web app)
+  const scriptUrl = (C.rsvp && C.rsvp.scriptUrl) || "";
+  const drawPie = (yes, no) => {
+    const tot = yes + no; if (!tot) return;
+    $("#rsvpPie").style.background = `conic-gradient(#6d1226 0 ${(yes / tot) * 360}deg, #d9a5ae 0)`;
+    $("#pieYes").textContent = `Joyfully accepts: ${yes}`; $("#pieNo").textContent = `Regretfully declines: ${no}`;
+    $("#rsvpChart").hidden = false;
+  };
+  const loadStats = () => {
+    if (!scriptUrl) return;
+    fetch(scriptUrl).then((r) => r.json()).then((d) => { if (d && d.ok) drawPie(d.accepted, d.declined); }).catch(() => {});
+  };
+  loadStats();
+
+  // Confirm RSVP: save the answer as a row in the Google Sheet
   $("#rsvpForm").addEventListener("submit", (e) => {
     e.preventDefault();
-    const f = e.target, msg = $("#formMsg");
-    if (!pickedName) { msg.textContent = "Please select your name from the list."; return; }
+    const f = e.target, msg = $("#formMsg"), btn = f.querySelector("button[type=submit]");
+    if (!pickedName) { msg.textContent = "Please type your first and last name first."; return; }
     if (!f.attend.value) { msg.textContent = "Please select your response."; return; }
-    if (C.rsvp.formUrl) { window.open(C.rsvp.formUrl, "_blank", "noopener"); return; }
-    const body = `Name: ${f.name.value}\nReply: ${f.attend.value}\nMessage: ${f.msg.value.trim() || "(none)"}`;
-    location.href = `mailto:${C.rsvp.email}?subject=${encodeURIComponent("RSVP — " + f.name.value)}&body=${encodeURIComponent(body)}`;
-    msg.textContent = "Thank you! Your email app should open — just press send.";
+    if (!scriptUrl) { msg.textContent = "RSVP is not connected yet. Please contact us directly."; return; }
+    btn.disabled = true; msg.textContent = "Sending your RSVP...";
+    fetch(scriptUrl, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ name: pickedName, response: f.attend.value, message: f.msg.value.trim() }) })
+      .then(() => {
+        msg.textContent = f.attend.value === "Joyfully accepts"
+          ? `Thank you, ${pickedName}! We can't wait to celebrate with you.`
+          : `Thank you for letting us know, ${pickedName}. You will be missed.`;
+        setTimeout(loadStats, 2000); // refresh the pie graph once the sheet is updated
+      })
+      .catch(() => { msg.textContent = "Sorry, something went wrong. Please try again."; })
+      .finally(() => { btn.disabled = false; });
   });
 
   /* ---- scroll reveal ---- */

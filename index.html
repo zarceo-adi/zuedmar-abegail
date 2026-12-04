@@ -171,35 +171,46 @@
     <p class="eyebrow">The favour of your reply is requested</p>
     <div class="divider"><span></span><b>&#10086;</b><span></span></div>
     <p class="lead" data-fill="rsvpNote"></p>
-    <p class="lead" data-fill="rsvpNote2" style="font-weight:1000"></p>
+    <p class="lead" data-fill="rsvpNote2"></p>
+    <div class="rsvp-deadline">
+      <span class="rd-label">RSVP Deadline</span>
+      <span class="rd-date" id="rsvpDeadline"></span>
+    </div>
     <form id="rsvpForm" class="form" novalidate>
       <div class="field guest-field">
         <label for="guestName">Guest Name</label>
         <div class="input-wrap">
-          <input id="guestName" name="name" placeholder="Enter your name and select the your name on the list." required autocomplete="off" role="combobox" aria-expanded="false" aria-controls="guestList" aria-autocomplete="list">
-          <ul id="guestList" class="guest-list" role="listbox" hidden></ul>
+          <input id="guestName" name="name" placeholder="Type your first and last name here" required autocomplete="off">
         </div>
-        <p id="guestStatus" class="guest-status" role="status">Ready - enter your name above</p>
+        <p id="guestStatus" class="guest-status" role="status">Ready? Enter your name above.</p>
       </div>
       <div id="rsvpRest" hidden>
         <div class="field">
           <label for="attend">Attendance</label>
           <select id="attend" name="attend" required>
             <option value="">Select your response</option>
-            <option>Joyfully accepts</option>
-            <option>Regretfully declines</option>
+            <option value="Joyfully accepts">Joyfully accepts — wouldn't miss it for the world!</option>
+            <option value="Regretfully declines">Regretfully declines — sending love from afar</option>
           </select>
         </div>
         <div id="rsvpSend" hidden>
           <div class="field">
             <label for="rsvpMsg">Message</label>
-            <textarea id="rsvpMsg" name="msg" rows="4" placeholder="Wedding preparations are stressful! Could you send us a message or a joke to lighten up these busy days? (Optional)"></textarea>
+            <textarea id="rsvpMsg" name="msg" rows="4" placeholder="Wedding preparations are stressful! Could you send us a message or a joke to lighten up these busy days?"></textarea>
           </div>
-          <button class="btn" type="submit">Send RSVP</button>
+          <button class="btn" type="submit">Confirm RSVP</button>
         </div>
       </div>
       <p id="formMsg" class="hint" role="status"></p>
     </form>
+    <div id="rsvpChart" class="rsvp-chart" hidden>
+      <h3>Who's Joining Us</h3>
+      <div class="pie" id="rsvpPie" role="img" aria-label="Pie graph of RSVP responses"></div>
+      <ul class="pie-legend">
+        <li><i style="background:#6d1226"></i><span id="pieYes"></span></li>
+        <li><i style="background:#d9a5ae"></i><span id="pieNo"></span></li>
+      </ul>
+    </div>
   </div>
 </section>
 <div class="photo-break from-cream to-cream" aria-hidden="true"></div>

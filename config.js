@@ -7,7 +7,7 @@ window.WEDDING = {
 
   // Wedding date & time (local time).  Format: YYYY-MM-DDTHH:MM:SS
   dateISO: "2027-02-07T15:30:00",
-  dateText: "Sunday, 02.07.2027",
+  dateText: "02.07.2027",
   venueShort: "Joselito's Resorts and Events Place",
 
   story: "From schoolmates to forever — here is our journey.",
@@ -71,8 +71,7 @@ window.WEDDING = {
     {"title": "Best Man", "names": ["Zuedy Arceo, Jr."]},
     {"title": "Maid of Honor", "names": ["Althea Madredio"]},
     {"title": "Secondary Sponsors", "subs": [{"label": "Candle", "names": ["Mark Zyrus Arceo", "Liezel Cederia"]}, {"label": "Cord", "names": ["Jomarie Sadicon", "Samantha Narcisa"]}, {"label": "Veil", "names": ["Jedidio Mirabuna", "Caroline Arceo"]}]},
-    {"title": "Groomsmen", "names": ["Mark Zyrus Arceo", "Jomarie Sadicon", "Jedidio Mirabuna", "Dave Vidallon", "Jemuel Manlutac", "Ronald Genovania", "Clark Denver Obdar", "Ralph Christian Punzalan"]},
-    {"title": "Bridesmaids", "names": ["Anaissa Mae Madredio", "Samantha Narcisa", "Caroline Arceo", "Leona Mae Cervantes", "Sherina Irish Medina", "Angelica Joy Gerilla", "Shaina Eloisa Guevarra", "Liezel Cederia"]},
+    {"title": "Groomsmen & Bridesmaids", "cols": 2, "side": [["Mark Zyrus Arceo", "Jomarie Sadicon", "Jedidio Mirabuna", "Dave Vidallon", "Jemuel Manlutac", "Ronald Genovania", "Clark Denver Obdar", "Ralph Christian Punzalan"], ["Anaissa Mae Madredio", "Samantha Narcisa", "Caroline Arceo", "Leona Mae Cervantes", "Sherina Irish Medina", "Angelica Joy Gerilla", "Shaina Eloisa Guevarra", "Liezel Cederia"]]},
     {"title": "Little Ones", "subs": [{"label": "Bible Bearer", "names": ["Jaiden Maxwell Belizario"]}, {"label": "Ring Bearer", "names": ["Khali Sabiel Cabreros"]}, {"label": "Coin Bearer", "names": ["Cain Isaiah Sulit"]}, {"label": "Flower Boys", "names": ["Adrian Jeff Olores", "Jeremiah Belizario"]}, {"label": "Flower Girl", "names": ["Rae Maddison Genovania"]}]}
   ],
 
@@ -183,10 +182,9 @@ window.WEDDING = {
   // Background music file (put your mp3 in assets/). Leave "" for none.
   music: "assets/music.mp3",
 
-  // RSVP: pick one.
-  //  - email: guests' RSVP opens their email app addressed to you
-  //  - formUrl: a Google Form link (guests are sent there instead)
-  rsvp: { email: "you@example.com", formUrl: "", deadline: "January 07, 2027" },
+  // RSVP: guests' answers are saved to a Google Sheet through a Google Apps Script web app.
+  // Setup steps: assets/RSVP_SETUP.txt  ->  paste the "Web app URL" into scriptUrl.
+  rsvp: { scriptUrl: "https://script.google.com/macros/s/AKfycbxyugtW0xC4qROuzb7Y6wnXLNOgtlyVEKGmoPmkqYZ8zXedwIotyWgiwCyPT_6fNfzi/exec", deadline: "January 07, 2027" },
   rsvpNote: "Every seat is reserved with love and intention.",
   rsvpNote2: "Kindly confirm your attendance below.",
 

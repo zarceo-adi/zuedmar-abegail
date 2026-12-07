@@ -18,6 +18,7 @@ window.WEDDING = {
     { img: "assets/story2.png", date: "07.07.2018", text: "Friendship Days, panahong bumibisita at nakikikain pa sya." },
     { img: "assets/story3.png", date: "07.02.2020", text: "Courting Days, where our love story began. #PandemicEra ✨" },
     { img: "assets/story4.png", date: "02.07.2021", text: "Became a couple 💕" },
+    { img: "assets/story4b.png", date: "02.28.2021", text: "Back to where we both started in the ministry ⛪" },
     { img: "assets/story5.png", date: "05.31.2021", text: "First adventure at Calatagan, Batangas 👫" },
     { img: "assets/story6.png", date: "03.20.2023", text: "Starting building dreams together. 🏠" },
     { img: "assets/story7.png", date: "01.19.2025", text: "More travel ✈️" },
@@ -59,7 +60,7 @@ window.WEDDING = {
 
   // ---- Pictures shown between the sections (in order, top to bottom; they repeat if you run out) ----
   dividerPhotos: [
-    "assets/photo35.jpg", "assets/photo28.jpg", "assets/photo15.jpg", "assets/photo22.jpg", "assets/photo34.jpg",
+    "assets/photo35.jpg", "assets/photo28.jpg", "assets/photo15.jpg", "assets/photo22.jpg", "assets/photo32.jpg",
     "assets/photo11.jpg", "assets/photo24.jpg", "assets/photo8.jpg", "assets/photo1.jpg", "assets/photo16.jpg"
   ],
 
@@ -127,9 +128,9 @@ window.WEDDING = {
     { q: "Can I bring a plus one?", a: "We have thoughtfully planned an intimate celebration, and each seat has been carefully reserved. We kindly ask that only the guests whose names appear on the invitation join us. We are sincerely grateful for your understanding and for honoring this request." },
     { q: "Is parking available?", a: "Yes! Complimentary parking is available at the venue." },
     { q: "How do I RSVP?", a: "Kindly confirm your attendance by the date indicated on your invitation or through our wedding website." },
-    { q: "Is RSVP required?", a: "Yes please. We need to provide our venue our final guest count by a certain date, so kindly don't skip your RSVP. It will help us plan smoothly." },
+    { q: "Is RSVP required?", a: "Yes. We need to provide our venue our final guest count by a certain date, so kindly don't skip your RSVP. It will help us plan smoothly." },
     { q: "What time should we arrive?", a: "The ceremony will strictly start at 4:00 PM.\nWe kindly ask that you arrive at the church and be seated on or before 3:30 PM." },
-    { q: "What is the dress code?", a: "Formal attire in burgundy, maroon, wine red & cream tones. Please see the Attire Guide above." }
+    { q: "What is the dress code?", a: "Please see the Attire Guide above." }
   ],
 
   // Hero (first screen) slideshow. Photos crossfade every heroInterval milliseconds.
@@ -146,12 +147,12 @@ window.WEDDING = {
   // ---- GALLERY collage (layout from assets/gallery_ref.png). Each row: h = row height, w = width of each photo.
   //      Photos touch each other (no gaps). Change the photo file names to swap pictures. ----
   gallery: [
-    { h: 190, items: [{ img: "assets/photo2.jpg", w: 176 }, { img: "assets/photo28.jpg", w: 307 }] },
+    { h: 190, items: [{ img: "assets/photo32.jpg", w: 176 }, { img: "assets/photo28.jpg", w: 307 }] },
     { h: 181, items: [{ img: "assets/photo24.jpg", w: 300 }, { img: "assets/photo22.jpg", w: 183 }] },
     { h: 166, items: [{ img: "assets/photo8.jpg", w: 120 }, { img: "assets/photo17.jpg", w: 244 }, { img: "assets/photo11.jpg", w: 119 }] },
     { h: 181, items: [{ img: "assets/photo14.jpg", w: 172 }, { img: "assets/photo16.jpg", w: 311 }] },
     { h: 168, items: [{ img: "assets/photo10.jpg", w: 294 }, { img: "assets/photo26.jpg", w: 189 }] },
-    { h: 168, items: [{ img: "assets/photo31.JPG", w: 100 }, { img: "assets/photo32.JPG", w: 100 }, { img: "assets/photo33.JPG", w: 100 }, { img: "assets/photo34.JPG", w: 100 }, { img: "assets/photo35.JPG", w: 100 }, { img: "assets/photo36.JPG", w: 100 }, { img: "assets/photo37.JPG", w: 100 }] }
+    { h: 168, items: [{ img: "assets/photo31.JPG", w: 100 }, { img: "assets/photo36.JPG", w: 100 }, { img: "assets/photo33.JPG", w: 100 }, { img: "assets/photo34.JPG", w: 100 }, { img: "assets/photo35.JPG", w: 100 }, { img: "assets/photo2.JPG", w: 100 }, { img: "assets/photo37.JPG", w: 100 }] }
   ],
 
   // Photos for the gallery (jpg/png/webp in the assets folder). First one is also the hero background.
@@ -186,8 +187,8 @@ window.WEDDING = {
   // RSVP: guests' answers are saved to a Google Sheet through a Google Apps Script web app.
   // Setup steps: assets/RSVP_SETUP.txt  ->  paste the "Web app URL" into scriptUrl.
   rsvp: { scriptUrl: "https://script.google.com/macros/s/AKfycbxyugtW0xC4qROuzb7Y6wnXLNOgtlyVEKGmoPmkqYZ8zXedwIotyWgiwCyPT_6fNfzi/exec", deadline: "January 07, 2027" },
-  rsvpNote: "Every seat is reserved with love and intention.",
-  rsvpNote2: "Kindly confirm your attendance below.",
+  rsvpNote: "We have reserved a seat especially for you. Kindly let us know if you will be joining us as we celebrate our wedding day.",
+  rsvpNote2: "Please confirm your attendance below.",
 
   // ---- FOOTER ----
   footerNote: "With love and gratitude, we can't wait to celebrate our special day with you.",

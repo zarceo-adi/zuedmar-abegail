@@ -95,7 +95,7 @@
   const bookPics = [null, ...(C.gallery || []).flatMap((r) => r.items.map((it) => it.img))];   /* first page = the book cover (no picture) */
   if (bookPics.length % 2 === 0) bookPics.splice(1, 0, "");   /* blank inside-cover page so the last photo lands on the right-hand page */
   const sheetsN = Math.ceil(bookPics.length / 2), maxPos = sheetsN - 1;
-  const pg = (src, cls) => src === null ? `<div class="face ${cls} cover"><img class="cover-mono" src="assets/monogram2.png" alt="Z &amp; A monogram"></div>` : src ? `<div class="face ${cls}"><img src="${esc(src)}" alt="Prenup photo"></div>` : `<div class="face ${cls}"></div>`;
+  const pg = (src, cls) => src === null ? `<div class="face ${cls} cover"><img class="cover-img" src="assets/front.png" alt="Zuedmar and Abegail"></div>` : src ? `<div class="face ${cls}"><img src="${esc(src)}" alt="Prenup photo"></div>` : `<div class="face ${cls}"></div>`;
   grid.innerHTML = Array.from({ length: sheetsN }, (_, i) =>
     `<div class="sheet" style="z-index:${sheetsN - i}">${pg(bookPics[2 * i], "front")}${pg(bookPics[2 * i + 1], "back")}</div>`).join("");
   const sheets = [...grid.querySelectorAll(".sheet")];
@@ -158,7 +158,7 @@
   grid.addEventListener("pointercancel", () => (sx = null));
   grid.addEventListener("click", (e) => {
     if (swiped) { swiped = false; return; }
-    const img = e.target.closest("img"); if (!img || img.classList.contains("cover-mono")) return;
+    const img = e.target.closest("img"); if (!img || img.classList.contains("cover-img")) return;
     lbImg.src = img.src; lb.hidden = false;
   });
   lb.addEventListener("click", () => (lb.hidden = true));
@@ -310,7 +310,7 @@
 
   // Smart name check (no suggestion list): the typed name needs at least 2 real name words that match one guest
   // (middle names/initials/titles are ignored, small typos are forgiven). A first name alone is never counted.
-  const statusEl = $("#guestStatus"), READY = "Ready? Enter your name above.", SEARCHING = "Searching the guest list for your name...";
+  const statusEl = $("#guestStatus"), READY = "Search your name to view your reservation.", SEARCHING = "Searching the guest list for your name...";
   const NOISE = new Set(["ma", "mr", "mrs", "ms", "miss", "mx", "dr", "engr", "ptr", "ptra", "atty", "jr", "junior", "sr", "ii", "iii"]);
   const words = (x) => x.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
     .split(/[^a-z0-9]+/).filter((w) => w.length > 1 && !NOISE.has(w)); // drops initials ("V."), titles, punctuation

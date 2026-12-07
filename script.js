@@ -257,8 +257,18 @@
   // (middle names/initials/titles are ignored, small typos are forgiven). A first name alone is never counted.
   const statusEl = $("#guestStatus"), READY = "Search your name to view your reservation.", SEARCHING = "Searching the guest list for your name...";
   const NOISE = new Set(["ma", "mr", "mrs", "ms", "miss", "mx", "dr", "engr", "ptr", "ptra", "atty", "jr", "junior", "sr", "ii", "iii"]);
-  const words = (x) => x.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
-    .split(/[^a-z0-9]+/).filter((w) => w.length > 1 && !NOISE.has(w)); // drops initials ("V."), titles, punctuation
+  const PART = new Set(["de", "dela", "del", "delos", "delas", "la", "los", "las", "san", "santa"]); // surname particles: "Dela Torre", "De la Torre" and "Delatorre" all become "delatorre"
+  const words = (x) => {
+    const t = x.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 1 && !NOISE.has(w)); // drops initials ("V."), titles, punctuation
+    const out = [];
+    for (let i = 0; i < t.length; i++) {
+      let w = t[i];
+      while (PART.has(w) && i + 1 < t.length) w += t[++i]; // glue the particle to the surname that follows
+      out.push(w);
+    }
+    return out;
+  };
+  const stripPart = (w) => { for (const p of ["delos", "delas", "dela", "santa", "del", "san"]) if (w.startsWith(p) && w.length > p.length + 2) return w.slice(p.length); return w; }; // "delatorre" -> "torre" (so "Torre" alone still matches)
   const dist = (a, b) => { // edit distance (typos)
     let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
     for (let i = 1; i <= a.length; i++) {
@@ -291,7 +301,7 @@
     if (qw.length < 2) return null; // first name only does not count
     if (guestWords.length !== guests.length) {
       guestWords.length = guestLasts.length = 0;
-      guests.forEach((g) => { guestWords.push(words(g)); guestLasts.push(g.split(/[\/&]/).map((p) => words(p).pop()).filter(Boolean)); });
+      guests.forEach((g) => { guestWords.push(words(g)); guestLasts.push(g.split(/[\/&]/).map((p) => words(p).pop()).filter(Boolean).flatMap((w) => (stripPart(w) !== w ? [w, stripPart(w)] : [w]))); });
     }
     let best = [], bs = 99;
     guests.forEach((g, i) => {

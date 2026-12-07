@@ -470,3 +470,4 @@ html.short .countdown div{padding:.5rem .4rem}
 /* attire guide: the position (Mother, Father, Ladies, Gents, Best Man...) shown as a small title above its outfit */
 .attire-txt p{margin-top:.55rem}
 .attire-txt .role{display:block;font-family:'Cormorant Garamond',serif;font-weight:700;font-style:italic;font-size:1em;letter-spacing:0;text-transform:none;color:var(--burgundy);line-height:1.4}
+#storyTl .st-photo img,#venueAerial,#venuePhotos img,#attireList .attire-fig,#giftQrs img{cursor:zoom-in}

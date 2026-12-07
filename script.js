@@ -100,6 +100,12 @@
     const img = e.target.closest("img"); if (!img) return;
     lbImg.src = img.src; lb.hidden = false;
   });
+  /* tap any picture in the Story, Venue, Attire and Gift sections to view it large, like the gallery */
+  const zoomSel = "#storyTl .st-photo img, #venueAerial, #venuePhotos img, #attireList .attire-fig, #giftQrs img";
+  document.addEventListener("click", (e) => {
+    const img = e.target.closest(zoomSel); if (!img || !img.src) return;
+    lbImg.src = img.src; lb.hidden = false;
+  });
   lb.addEventListener("click", () => (lb.hidden = true));
   document.addEventListener("keydown", (e) => e.key === "Escape" && (lb.hidden = true));
 

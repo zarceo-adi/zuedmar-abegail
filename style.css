@@ -235,7 +235,7 @@ h2.script{font-size:clamp(2.6rem,7vw,4rem)}
 .verse p{font-size:1.4rem;font-style:italic;line-height:1.6}
 .verse cite{display:block;margin-top:.8rem;font-style:normal;font-family:'Montserrat',sans-serif;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--wine)}
 /* picture between two sections (change the pictures in config.js > dividerPhotos) */
-.photo-break{height:clamp(240px,48vh,440px);background-size:cover;background-position:center 30%;background-color:var(--deep);position:relative;z-index:2;border-top:2px solid var(--accent);border-bottom:2px solid var(--accent)}
+.photo-break{height:clamp(240px,48vh,440px);height:clamp(240px,48svh,440px);background-size:cover;background-position:center 30%;background-color:var(--deep);position:relative;z-index:2;border-top:2px solid var(--accent);border-bottom:2px solid var(--accent)}
 .photo-break::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(61,9,20,.12),rgba(61,9,20,.28))}
 /* entourage */
 .ent-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:2rem 1.5rem;margin-top:1rem}
@@ -271,7 +271,7 @@ h2.script{font-size:clamp(2.6rem,7vw,4rem)}
 
 /* blend each picture into the sections above and below it: soft eased fade (only ~14% at each end), picture stays ~72% visible */
 .section.dark{background:linear-gradient(#6d1226,rgba(109,18,38,0) 130px),linear-gradient(0deg,#3d0914,rgba(61,9,20,0) 130px),linear-gradient(rgba(45,5,16,.38),rgba(45,5,16,.38)),url("assets/cloth_bg.jpg") center/cover #4a0c1c}   /* velvet cloth background; the top/bottom fades match the pictures that blend into these sections */
-.photo-break{border:0;margin:-2px 0;height:clamp(320px,60vh,520px);--from:251,245,238;--to:251,245,238}
+.photo-break{border:0;margin:-2px 0;height:clamp(320px,60vh,520px);height:clamp(320px,60svh,520px);--from:251,245,238;--to:251,245,238}
 .photo-break.from-dark{--from:61,9,20}
 .photo-break.to-dark{--to:109,18,38}
 .photo-break::before,.photo-break::after{content:"";position:absolute;left:0;right:0;pointer-events:none}
@@ -284,7 +284,7 @@ h2.script{font-size:clamp(2.6rem,7vw,4rem)}
 .st-row{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;margin-top:-1.4rem}
 .st-row:first-child{margin-top:0}
 .st-photo{position:relative;width:clamp(125px,36vw,210px);filter:drop-shadow(0 6px 10px rgba(58,26,32,.28))}
-.st-photo img{display:block;width:100%;height:auto}
+.st-photo img{display:block;width:100%;height:auto;aspect-ratio:368/463;object-fit:cover}
 .st-date{position:absolute;left:0;right:0;bottom:7%;text-align:center;font-family:'Montserrat',sans-serif;font-weight:600;font-size:clamp(.55rem,2.3vw,.8rem);letter-spacing:.08em;color:var(--ink)}
 .st-text{font-size:clamp(.9rem,3.3vw,1.15rem);line-height:1.45;font-style:italic;letter-spacing:.03em;padding:0 1rem}
 .st-dot{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--deep);border:3px solid var(--cream);box-shadow:0 0 0 1.5px var(--wine)}
@@ -345,6 +345,7 @@ h2.script{font-size:clamp(2.6rem,7vw,4rem)}
 .venue-aerial,.venue-photos figure{position:relative;margin:0}
 .venue-aerial{max-width:760px;margin:0 auto 2rem}
 .venue-aerial img,.venue-photos img{display:block;width:100%;height:auto}
+.venue-aerial img{aspect-ratio:1147/802;object-fit:cover}
 .venue-photos{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;max-width:760px;margin:0 auto 2rem}
 .venue-photos img{aspect-ratio:4/3;object-fit:cover}
 .venue-photos figcaption{margin-top:.7rem;font-family:'Cinzel',serif;font-weight:500;font-size:clamp(.8rem,3.4vw,1.05rem);letter-spacing:.2em;text-transform:uppercase;color:#fff}
@@ -367,7 +368,7 @@ h2.script{font-size:clamp(2.6rem,7vw,4rem)}
 .gift-text{max-width:34rem;margin:0 auto;font-size:clamp(1.05rem,4vw,1.3rem);line-height:1.55;color:var(--burgundy)}
 .gift-qrs{display:flex;justify-content:center;gap:clamp(1.2rem,6vw,3rem);margin-top:1.8rem}
 .gift-qrs figure{margin:0;width:clamp(120px,38vw,170px)}
-.gift-qrs img{display:block;width:100%;height:auto;border:1px solid rgba(109,18,38,.25);background:#fff}
+.gift-qrs img{display:block;width:100%;height:auto;aspect-ratio:1/1;border:1px solid rgba(109,18,38,.25);background:#fff}
 .gift-qrs figcaption{margin-top:.6rem;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.2rem;letter-spacing:.08em;color:var(--burgundy)}
 
 /* footer names: no glow, and a readable wine-colored "and" on cream */

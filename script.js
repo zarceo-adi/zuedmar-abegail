@@ -66,7 +66,7 @@
     </div>`).join("");
   $("#attireList").innerHTML = (C.attire || []).map((g, i) => `
     <div class="attire-row ${i % 2 ? "flip" : ""}">
-      <img class="attire-fig" src="${esc(g.image)}"${g.figWidth ? ` style="width:${esc(g.figWidth)};justify-self:center"` : ""} alt="${esc(g.title)} attire" loading="lazy">
+      <img class="attire-fig" src="${esc(g.image)}"${g.figWidth ? ` style="width:${esc(g.figWidth)};justify-self:center"` : ""} alt="${esc(g.title)} attire">
       <div class="attire-txt">
         <h3>${esc(g.title)}</h3>
         ${g.lines.map((l) => `<p>${esc(l)}</p>`).join("")}

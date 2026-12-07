@@ -101,7 +101,7 @@ window.WEDDING = {
       image: "assets/attire_principal.png",
       palette: [{ name: "Beige", color: "#dcbb96" }, { name: "Champagne", color: "#f8dcb9" }, { name: "Cream", color: "#fbf0d6" }] },
     { title: "Entourage",
-      lines: ["Best Man: Burgundy Suits with Black Polo and Burgundy Tie","Groomsmen: Burgundy Suits with Black Polo and Black Tie", "Maid of Honor & Bridesmaid: Long Burgundy Gown"],
+      lines: ["Best Man & Groomsmen: Burgundy Suits with Black Polo and Maroon/Black Tie", "Maid of Honor & Bridesmaid: Long Burgundy Gown"],
       image: "assets/attire_entourage2.png",
       palette: [{ name: "Burgundy", color: "#800424" }, { name: "Maroon", color: "#590216" }, { name: "Deep Red", color: "#8a010b" }] },
     { title: "Guest",

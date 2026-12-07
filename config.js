@@ -14,17 +14,17 @@ window.WEDDING = {
 
   // ---- OUR STORY timeline (photos alternate left / right; edit dates and captions freely) ----
   storyTimeline: [
-    { img: "assets/story1.png", date: "08.07.2017", text: "Started from schoolmates, reconnecting with college bandmates." },
+    { img: "assets/story1.png", date: "08.07.2017", text: "Started as schoolmates, then reconnected as college bandmates." },
     { img: "assets/story2.png", date: "07.07.2018", text: "Friendship Days, panahong bumibisita at nakikikain pa sya." },
-    { img: "assets/story3.png", date: "07.02.2020", text: "Courting Days, where our love story began. #PandemicEra ✨" },
-    { img: "assets/story4.png", date: "02.07.2021", text: "Became a couple 💕" },
-    { img: "assets/story4b.png", date: "02.28.2021", text: "Back to where we both started in the ministry ⛪" },
-    { img: "assets/story5.png", date: "05.31.2021", text: "First adventure at Calatagan, Batangas 👫" },
-    { img: "assets/story6.png", date: "03.20.2023", text: "Starting building dreams together. 🏠" },
-    { img: "assets/story7.png", date: "01.19.2025", text: "More travel ✈️" },
-    { img: "assets/story8.png", date: "08.16.2025", text: "3/4, kasal nalang ang kulang 🚗" },
+    { img: "assets/story3.png", date: "07.02.2020", text: "Courting Days, when our love story began. #PandemicEra ✨" },
+    { img: "assets/story4.png", date: "02.07.2021", text: "Officially became a couple 💕" },
+    { img: "assets/story4b.png", date: "02.28.2021", text: "Back where we both started in the ministry ⛪" },
+    { img: "assets/story5.png", date: "05.31.2021", text: "Our first adventure at Calatagan, Batangas 👫" },
+    { img: "assets/story6.png", date: "03.20.2023", text: "Started building dreams together. 🏠" },
+    { img: "assets/story7.png", date: "01.19.2025", text: "More travel and adventures together ✈️" },
+    { img: "assets/story8.png", date: "08.16.2025", text: "3/4 na, kasal nalang ang kulang 🚗" },
     { img: "assets/story9.png", date: "02.07.2026", text: "The proposal at Via Appia Tagaytay 💍" },
-    { img: "assets/story10.png", date: "09.22.2026", text: "Prenup shoot at Crosswinds Tagaytay 📸" }
+    { img: "assets/story10.png", date: "09.22.2026", text: "Our prenup shoot at Crosswinds Tagaytay 📸" }
   ],
 
   // ---- VENUE section ----

@@ -91,74 +91,13 @@
 
   /* ---- gallery + lightbox ---- */
   const grid = $("#galleryGrid"), lb = $("#lightbox"), lbImg = lb.querySelector("img");
-  /* flipbook: cover + photos. Sheet i has page 2i on its front and page 2i+1 on its back. The last sheet is never turned, so the empty back of the book is never shown. */
-  const bookPics = [null, ...(C.gallery || []).flatMap((r) => r.items.map((it) => it.img))];   /* first page = the book cover (no picture) */
-  if (bookPics.length % 2 === 0) bookPics.splice(1, 0, "");   /* blank inside-cover page so the last photo lands on the right-hand page */
-  const sheetsN = Math.ceil(bookPics.length / 2), maxPos = sheetsN - 1;
-  const pg = (src, cls) => src === null ? `<div class="face ${cls} cover"><img class="cover-img" src="assets/front.png" alt="Zuedmar and Abegail"></div>` : src ? `<div class="face ${cls}"><img src="${esc(src)}" alt="Prenup photo"></div>` : `<div class="face ${cls}"></div>`;
-  grid.innerHTML = Array.from({ length: sheetsN }, (_, i) =>
-    `<div class="sheet" style="z-index:${sheetsN - i}">${pg(bookPics[2 * i], "front")}${pg(bookPics[2 * i + 1], "back")}</div>`).join("");
-  const sheets = [...grid.querySelectorAll(".sheet")];
-  const dots = document.createElement("div");
-  dots.className = "book-dots";
-  dots.innerHTML = Array.from({ length: maxPos + 1 }, (_, i) => `<button type="button" aria-label="Page ${i + 1}"></button>`).join("");
-  grid.after(dots);
-  let pos = 0, bookVisible = true, autoTimer = null, stepTimer = null;
-  const zTimers = [];
-  function setSheet(i, on) {
-    const s = sheets[i];
-    s.classList.toggle("flipped", on);
-    clearTimeout(zTimers[i]);
-    zTimers[i] = setTimeout(() => (s.style.zIndex = on ? i + 1 : sheetsN - i), 1000);   /* swap stacking once the page passes the spine */
-  }
-  function paint() {
-    grid.classList.toggle("closed", pos === 0);
-    [...dots.children].forEach((d, i) => d.classList.toggle("on", i === pos));
-  }
-  function step(dir) {   /* dir +1 = next page, -1 = previous page */
-    const to = pos + dir;
-    if (to < 0 || to > maxPos) return;
-    if (dir > 0) setSheet(pos, true); else setSheet(to, false);
-    pos = to; paint();
-  }
-  function goTo(k) {   /* turns several pages, one after another */
-    clearInterval(stepTimer);
-    stepTimer = setInterval(() => {
-      if (pos === k) return clearInterval(stepTimer);
-      step(k > pos ? 1 : -1);
-    }, 350);
-  }
-  function auto() {
-    if (!bookVisible) return;
-    if (pos < maxPos) step(1);
-    else { sheets.forEach((_, i) => setSheet(i, false)); pos = 0; paint(); }   /* after the last page the book closes and starts again */
-  }
-  function restartAuto() {   /* any swipe/tap waits a full 3 seconds before the automatic turning continues */
-    clearInterval(autoTimer);
-    autoTimer = setInterval(auto, C.bookInterval || 3000);
-  }
-  paint(); restartAuto();
-  if ("IntersectionObserver" in window)
-    new IntersectionObserver((en) => (bookVisible = en[0].isIntersecting), { threshold: 0.2 }).observe(grid);
-  dots.addEventListener("click", (e) => {
-    const i = [...dots.children].indexOf(e.target.closest("button"));
-    if (i < 0) return;
-    goTo(i); restartAuto();
-  });
-  /* swipe left = next page, swipe right = previous page */
-  let sx = null, sy = 0, swiped = false;
-  grid.addEventListener("pointerdown", (e) => { sx = e.clientX; sy = e.clientY; swiped = false; });
-  grid.addEventListener("pointerup", (e) => {
-    if (sx === null) return;
-    const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
-      swiped = true; clearInterval(stepTimer); step(dx < 0 ? 1 : -1); restartAuto();
-    }
-  });
-  grid.addEventListener("pointercancel", () => (sx = null));
+  grid.innerHTML = (C.gallery || []).map((r) => {
+    const total = r.items.reduce((s, it) => s + it.w, 0);
+    return `<div class="col-row" style="aspect-ratio:${total} / ${r.h}">${r.items.map((it, k) =>
+      `<figure style="flex:${it.w} 1 0"><img src="${esc(it.img)}" alt="Prenup photo" loading="lazy" style="animation-delay:${-((k * 1.7 + r.h % 7) % 6).toFixed(1)}s${it.pos ? `;object-position:${esc(it.pos)}` : ""}"></figure>`).join("")}</div>`;
+  }).join("");
   grid.addEventListener("click", (e) => {
-    if (swiped) { swiped = false; return; }
-    const img = e.target.closest("img"); if (!img || img.classList.contains("cover-img")) return;
+    const img = e.target.closest("img"); if (!img) return;
     lbImg.src = img.src; lb.hidden = false;
   });
   lb.addEventListener("click", () => (lb.hidden = true));

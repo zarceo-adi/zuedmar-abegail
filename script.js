@@ -69,7 +69,7 @@
       <img class="attire-fig" src="${esc(g.image)}"${g.figWidth ? ` style="width:${esc(g.figWidth)};justify-self:center"` : ""} alt="${esc(g.title)} attire">
       <div class="attire-txt">
         <h3>${esc(g.title)}</h3>
-        ${g.lines.map((l) => `<p>${esc(l)}</p>`).join("")}
+        ${g.lines.map((l) => { const k = l.indexOf(":"); return k > 0 ? `<p><b class="role">${esc(l.slice(0, k))}</b>${esc(l.slice(k + 1).trim())}</p>` : `<p>${esc(l)}</p>`; }).join("")}
         <div class="pal">${(g.palette || []).map((p) => `<div class="pal-item"><i style="background:${esc(p.color)}"></i><span>${esc(p.name)}</span></div>`).join("")}</div>
       </div>
     </div>`).join("");

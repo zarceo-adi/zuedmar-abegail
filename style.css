@@ -466,3 +466,7 @@ html.short .countdown div{padding:.5rem .4rem}
 #formMsg:empty::before{display:none}
 #rsvpAgain{text-align:center;max-width:30rem;margin:.9rem auto 0;font-family:'Montserrat',sans-serif;font-size:.68rem;font-weight:500;letter-spacing:.08em;line-height:1.6;color:var(--wine)}
 #formMsg.sending{font-weight:400}
+
+/* attire guide: the position (Mother, Father, Ladies, Gents, Best Man...) shown as a small title above its outfit */
+.attire-txt p{margin-top:.55rem}
+.attire-txt .role{display:block;font-family:'Cormorant Garamond',serif;font-weight:700;font-style:italic;font-size:1em;letter-spacing:0;text-transform:none;color:var(--burgundy);line-height:1.4}

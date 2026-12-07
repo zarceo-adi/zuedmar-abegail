@@ -356,6 +356,11 @@
       .finally(() => { btn.disabled = false; });
   });
 
+  /* ---- freeze the hero height: phone browsers (Messenger etc.) resize the screen when their toolbar slides in/out, which made every section jump ---- */
+  let heroW = 0;
+  const freezeHero = () => { if (innerWidth !== heroW) { heroW = innerWidth; const h = Math.max(innerHeight, screen.height * 0.6 | 0); document.documentElement.style.setProperty("--hh", h + "px"); document.documentElement.classList.toggle("short", h <= 790); } };
+  freezeHero(); addEventListener("resize", freezeHero);
+
   /* ---- scroll reveal ---- */
   const io = new IntersectionObserver((en) => en.forEach((x) => {
     if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); }

@@ -324,7 +324,7 @@
       }
     }, 900);
   };
-  nameIn.addEventListener("input", () => { $("#formMsg").textContent = ""; checkName(); }); // typing a new name clears the previous thank-you line
+  nameIn.addEventListener("input", () => { $("#formMsg").textContent = ""; $("#formMsg").classList.remove("ok"); $("#rsvpAgain").hidden = true; checkName(); }); // typing a new name clears the previous thank-you line
   nameIn.addEventListener("keydown", (e) => { if (e.key === "Enter") e.preventDefault(); }); // Enter doesn't submit the form from the name box
 
   // Choosing a response reveals the optional Message box and the Send RSVP button
@@ -336,20 +336,23 @@
   $("#rsvpForm").addEventListener("submit", (e) => {
     e.preventDefault();
     const f = e.target, msg = $("#formMsg"), btn = f.querySelector("button[type=submit]");
+    msg.classList.remove("ok", "sending"); $("#rsvpAgain").hidden = true;
     if (!pickedName) { msg.textContent = "Please type your first and last name first."; return; }
     if (!f.attend.value) { msg.textContent = "Please select your response."; return; }
     if (!scriptUrl) { msg.textContent = "RSVP is not connected yet. Please contact us directly."; return; }
-    btn.disabled = true; msg.textContent = "Sending your RSVP...";
+    btn.disabled = true; msg.classList.add("sending"); msg.textContent = "Sending your RSVP...";
     fetch(scriptUrl, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify({ name: pickedName, response: f.attend.value, message: f.msg.value.trim() }) })
       .then(() => { // saved: clear everything so the guest can RSVP another person right away, but keep the thank-you line
         const who = pickedName, yes = f.attend.value === "Joyfully accepts";
         f.reset(); nameIn.value = ""; checkName(); // checkName() with an empty box resets the status line, hides the fields and clears the selection
         $("#rsvpSend").hidden = true;
+        msg.classList.remove("sending"); msg.classList.add("ok");
         msg.textContent = yes ? `Thank you, ${who}! Your RSVP is confirmed. We can't wait to see you.` : `Thank you for letting us know, ${who}. You will be missed.`;
+        $("#rsvpAgain").hidden = false;
         requestAnimationFrame(() => msg.scrollIntoView({ behavior: "smooth", block: "center" })); // the form just shrank: re-center the thank-you line on screen
       })
-      .catch(() => { msg.textContent = "Sorry, something went wrong. Please try again."; })
+      .catch(() => { msg.classList.remove("sending"); msg.textContent = "Sorry, something went wrong. Please try again."; })
       .finally(() => { btn.disabled = false; });
   });
 

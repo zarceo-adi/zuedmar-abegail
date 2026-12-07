@@ -59,7 +59,7 @@ window.WEDDING = {
 
   // ---- Pictures shown between the sections (in order, top to bottom; they repeat if you run out) ----
   dividerPhotos: [
-    "assets/photo3.jpg", "assets/photo28.jpg", "assets/photo15.jpg", "assets/photo22.jpg", "assets/photo23.jpg",
+    "assets/photo35.jpg", "assets/photo28.jpg", "assets/photo15.jpg", "assets/photo22.jpg", "assets/photo34.jpg",
     "assets/photo11.jpg", "assets/photo24.jpg", "assets/photo8.jpg", "assets/photo1.jpg", "assets/photo16.jpg"
   ],
 
@@ -68,8 +68,8 @@ window.WEDDING = {
     {"title": "Officiating Minister", "names": ["Pastor Raul Aragon"]},
     {"title": "Parents", "note": "With the blessings of our beloved parents", "side": [["Mr. Zuedy Arceo", "Mrs. Marites Arceo"], ["Mr. Danilo Madredio", "Mrs. Erlinda Madredio"]]},
     {"title": "Principal Sponsors", "cols": 2, "side": [["Ptr. Rodolfo Garcia", "Engr. Rommel Mampusti", "Mr. Bien Del Rosario", "Mr. Raymonte Bienes", "Mr. David Jacobson", "Mr. Anthony Buenavista", "Mr. Jerwell Encina", "Engr. Johnny Gealon", "Mr. Randy Amparo", "Mr. Rookie Delatorre", "Mr. Rowel Elca"], ["Ptra. Amelita Garcia", "Mrs. Theresa Mampusti", "Mrs. Nenita Del Rosario", "Mrs. Arlene Ramos", "Mrs. Ginger Jacobson", "Mrs. Gerard Buenavista", "Mrs. Emily Encina", "Mrs. Anna Genovania", "Ms. Shyreene Legisma", "Mrs. Daisy Napao", "Mrs. April Mendoza"]]},
-    {"title": "Best Man", "names": ["Zuedy Arceo, Jr."]},
-    {"title": "Maid of Honor", "names": ["Althea Madredio"]},
+    {"title": "Best Man", "pair": true, "names": ["Zuedy Arceo, Jr."]},
+    {"title": "Maid of Honor", "pair": true, "names": ["Althea Madredio"]},
     {"title": "Secondary Sponsors", "subs": [{"label": "Candle", "names": ["Mark Zyrus Arceo", "Liezel Cederia"]}, {"label": "Cord", "names": ["Jomarie Sadicon", "Samantha Narcisa"]}, {"label": "Veil", "names": ["Jedidio Mirabuna", "Caroline Arceo"]}]},
     {"title": "Groomsmen & Bridesmaids", "cols": 2, "side": [["Mark Zyrus Arceo", "Jomarie Sadicon", "Jedidio Mirabuna", "Dave Vidallon", "Jemuel Manlutac", "Ronald Genovania", "Clark Denver Obdar", "Ralph Christian Punzalan"], ["Anaissa Mae Madredio", "Samantha Narcisa", "Caroline Arceo", "Leona Mae Cervantes", "Sherina Irish Medina", "Angelica Joy Gerilla", "Shaina Eloisa Guevarra", "Liezel Cederia"]]},
     {"title": "Little Ones", "subs": [{"label": "Bible Bearer", "names": ["Jaiden Maxwell Belizario"]}, {"label": "Ring Bearer", "names": ["Khali Sabiel Cabreros"]}, {"label": "Coin Bearer", "names": ["Cain Isaiah Sulit"]}, {"label": "Flower Boys", "names": ["Adrian Jeff Olores", "Jeremiah Belizario"]}, {"label": "Flower Girl", "names": ["Rae Maddison Genovania"]}]}
@@ -150,7 +150,8 @@ window.WEDDING = {
     { h: 181, items: [{ img: "assets/photo24.jpg", w: 300 }, { img: "assets/photo22.jpg", w: 183 }] },
     { h: 166, items: [{ img: "assets/photo8.jpg", w: 120 }, { img: "assets/photo17.jpg", w: 244 }, { img: "assets/photo11.jpg", w: 119 }] },
     { h: 181, items: [{ img: "assets/photo14.jpg", w: 172 }, { img: "assets/photo16.jpg", w: 311 }] },
-    { h: 168, items: [{ img: "assets/photo10.jpg", w: 294 }, { img: "assets/photo26.jpg", w: 189 }] }
+    { h: 168, items: [{ img: "assets/photo10.jpg", w: 294 }, { img: "assets/photo26.jpg", w: 189 }] },
+    { h: 168, items: [{ img: "assets/photo31.JPG", w: 100 }, { img: "assets/photo32.JPG", w: 100 }, { img: "assets/photo33.JPG", w: 100 }, { img: "assets/photo34.JPG", w: 100 }, { img: "assets/photo35.JPG", w: 100 }, { img: "assets/photo36.JPG", w: 100 }, { img: "assets/photo37.JPG", w: 100 }] }
   ],
 
   // Photos for the gallery (jpg/png/webp in the assets folder). First one is also the hero background.

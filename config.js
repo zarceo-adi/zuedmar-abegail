@@ -129,7 +129,7 @@ window.WEDDING = {
     { q: "Is parking available?", a: "Yes! Complimentary parking is available at the venue." },
     { q: "How do I RSVP?", a: "Kindly confirm your attendance by the date indicated on your invitation or through our wedding website." },
     { q: "Is RSVP required?", a: "Yes. We need to provide our venue our final guest count by a certain date, so kindly don't skip your RSVP. It will help us plan smoothly." },
-    { q: "What time should we arrive?", a: "The ceremony will strictly start at 4:00 PM.\nWe kindly ask that you arrive at the church and be seated on or before 3:30 PM." },
+    { q: "What time should we arrive?", a: "The ceremony will strictly start at 4:00 PM.\nWe kindly ask that you arrive at the venue and be seated on or before 3:30 PM." },
     { q: "What is the dress code?", a: "Please see the Attire Guide above." }
   ],
 

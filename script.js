@@ -316,7 +316,8 @@
   // Auto search: shows the spinner while typing, then checks the guest list shortly after the guest stops typing
   let searchTimer = 0;
   // Name as shown to the guest: Mr./Mrs./Ms. from the Gender + Status columns (replaces any Mr./Mrs./Ms. already typed in the list)
-  const withTitle = (n) => { const t = titles[n]; return t ? t + " " + n.replace(/^(mr|mrs|ms|miss)\.?\s+/i, "") : n; };
+  const HONOR = /^(hon|engr|pstr|pstra|ptr|ptra|atty|dr|arch|sister|sis|brother|bro)\.?\s/i; // professional/church titles stay as written and replace Mr./Mrs./Ms.
+  const withTitle = (n) => { if (HONOR.test(n)) return n; const t = titles[n]; return t ? t + " " + n.replace(/^(mr|mrs|ms|miss)\.?\s+/i, "") : n; };
   const checkName = () => {
     const raw = nameIn.value.trim();
     clearTimeout(searchTimer);
